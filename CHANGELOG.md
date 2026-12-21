@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## [1.0.0] - 2026-12-21
 
-The core renderer: `renderMasthead`, `validateMasthead`, `defineTheme`, `mastheadCss`, `defaultTheme`, token validation (blocklist and declaration containment), `href` validation, runtime-frozen themes, and the generated `masthead.css`. The React wrapper (`subzerodev-platform-ui-masthead/react`): `Masthead`, `MastheadInputError`. The SubZeroDev preset (`subzerodev-platform-ui-masthead/presets/subzerodev`): `ecosystem`, `ecosystemLabel`, `darkTheme`, `lightTheme`, and the generated `presets/subzerodev.css`.
+First release. The core renderer: `renderMasthead`, `validateMasthead`, `defineTheme`, `mastheadCss`, `defaultTheme`, token validation (blocklist and declaration containment), `href` validation, runtime-frozen themes, and the generated `masthead.css`. The React wrapper (`subzerodev-platform-ui-masthead/react`): `Masthead`, `MastheadInputError`. The SubZeroDev preset (`subzerodev-platform-ui-masthead/presets/subzerodev`): `ecosystem`, `ecosystemLabel`, `darkTheme`, `lightTheme`, and the generated `presets/subzerodev.css`.
 
 ## [0.0.1]
 

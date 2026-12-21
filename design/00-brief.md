@@ -11,7 +11,7 @@
 > **Amended 2026-12-21** after the red-team review of PR #1 at `1dffe38`: the style clause separates
 > declaration containment from no-fetch, the accessibility clause states what it requires of typed
 > text, and the Portfolio's masthead is read rather than assumed. Two of those changes rest on
-> proposals awaiting my decision (`P1`, `P2` in the contract) and say so.
+> proposals (`P1`, `P2` in the contract), both adopted 2026-12-21.
 
 ## Problem
 
@@ -80,9 +80,8 @@ The binding list. Out of scope for every agent, permanently, until this file cha
   aside slot and a local-navigation slot accept raw HTML in the HTML renderer and React nodes in the
   React wrapper.
 - **Style is injectable.** Theme tokens are typed inputs emitted as CSS custom properties with
-  defaults, checked against a blocklist (`url(`, `@import`, `;`, `{`, `}`, `</style`) and, if the
-  proposed containment check (`P1`) is adopted, a syntax check that keeps each value inside its own
-  declaration. Neither stops every way a consumer-supplied value can load something: the package's own
+  defaults, checked against a blocklist (`url(`, `@import`, `;`, `{`, `}`, `</style`) and a syntax
+  check that keeps each value inside its own declaration (`P1`, adopted 2026-12-21). Neither stops every way a consumer-supplied value can load something: the package's own
   themes are guaranteed not to fetch, and a consumer that supplies its own token values gates them for
   that, as it gates extra CSS. A raw extra-CSS string is appended verbatim. A consumer can also set the same custom properties in its own
   stylesheet and the masthead follows them.
@@ -97,9 +96,8 @@ The binding list. Out of scope for every agent, permanently, until this file cha
   with slots and extra CSS empty.
 - **Accessible by construction.** Both link rows are `nav` elements with labels, a link marked current
   carries `aria-current="page"`, focus is visible, and the source order is the visual order. Every link
-  has a non-blank name and every `nav` a non-blank label: under the proposed `P2` the package rejects
-  blank brand text, link labels and nav labels; without it, this clause holds only when the consumer
-  supplies non-blank text.
+  has a non-blank name and every `nav` a non-blank label: the package rejects blank brand text, link
+  labels and nav labels (`P2`, adopted 2026-12-21).
 - **The React wrapper is a separate export path**, so a consumer that imports only the HTML renderer
   gets no React in its build.
 - **The SubZeroDev preset is a separate export path in the same package**, carrying the shared

@@ -14,12 +14,12 @@ becomes a pointer to the file that declares it, in the same commit, and a pointe
 being a scaffold. What stays here after that is what the types cannot carry.
 
 > **Amended 2026-12-21** after the red-team review of head `1dffe38`: token validation gains a
-> declaration-containment check (proposed, `P1`); `M3` follows WHATWG URL parsing through one shared
+> declaration-containment check (`P1`, adopted 2026-12-21); `M3` follows WHATWG URL parsing through one shared
 > rule; themes and published constants are frozen at runtime; theme precedence is by specificity, not
-> stylesheet order (`M9`); blank brand text and link labels are rejected (proposed, `P2`); the React
+> stylesheet order (`M9`); blank brand text and link labels are rejected (`P2`, adopted 2026-12-21); the React
 > equivalence check compares parsed DOM rather than bytes; `R1` is closed from the Portfolio's source.
-> Acceptance criteria for every guarantee are in [`30-slices.md`](30-slices.md). **Two items are
-> proposals awaiting the owner's decision and are marked `Proposed` where they appear.**
+> Acceptance criteria for every guarantee are in [`30-slices.md`](30-slices.md). `P1` and `P2` were
+> both proposals and were adopted by the owner 2026-12-21.
 
 ---
 
@@ -120,7 +120,7 @@ export type MastheadErrorCode =
   | "href-scheme"          // an href outside M3's admitted forms (name kept from D2-era API)
   | "current-not-unique"   // more than one link in one row marked current
   | "nav-conflict"         // both localNav and a nav slot supplied
-  | "text-empty";          // Proposed (P2): blank brand text, link label or nav label
+  | "text-empty";          // blank brand text, link label or nav label (P2)
 
 export type MastheadError = {
   readonly code: MastheadErrorCode;
@@ -258,7 +258,7 @@ rule. Validation has two parts with two different jobs, and they are kept apart 
 **1. The blocklist (D2, decided 2026-12-20).** A value is `token-invalid` if it contains, in any case,
 any of `url(`, `@import`, `;`, `{`, `}` or `</style`. Unchanged by this amendment.
 
-**2. Declaration containment — `P1`, Proposed 2026-12-21, pending the owner's decision.** The
+**2. Declaration containment — `P1`, adopted by the owner 2026-12-21.** The
 blocklist alone does not keep one value inside one declaration. Each of these passes it and, once
 serialized, reaches past its own declaration into the rest of the stylesheet:
 
@@ -270,7 +270,7 @@ serialized, reaches past its own declaration into the rest of the stylesheet:
 | `red\` | The trailing backslash escapes the serializer's own `;` |
 | `red` + newline + `"x` | A newline ends a string early as a bad-string token and invalidates what follows |
 
-The proposed check, applied after the blocklist, rejects a value as `token-invalid` when:
+The check, applied after the blocklist, rejects a value as `token-invalid` when:
 
 - it is empty or whitespace-only;
 - it contains a C0 control character (U+0000–U+001F, which includes tab, newline, carriage return and
@@ -289,8 +289,7 @@ one the caller wrote.
 
 **Two guarantees, kept separate:**
 
-- **Containment (`M6a`)** holds for every theme `renderMasthead` accepts, consumer-supplied or not, once
-  `P1` is adopted. Until it is, it holds for the package's own themes only.
+- **Containment (`M6a`)** holds for every theme `renderMasthead` accepts, consumer-supplied or not.
 - **No-fetch (`M6b`)** holds for `defaultTheme`, `darkTheme` and `lightTheme`, which are the package's
   values and are tested. It does **not** hold for consumer-supplied values: `image-set("x.png" 1x)` and a
   CSS escape spelling `url(` (`\75rl(`) pass both parts. Gating supplied values for fetches is the
@@ -359,8 +358,7 @@ Each invariant is checked by the acceptance criteria named in [`30-slices.md`](3
   element, no `src`, `srcset`, `style` or `on*` attribute.
 - **M6a — Containment.** Every token declaration the package emits ends where it begins: removing any
   one token's declaration from the serialized stylesheet leaves every other rule and declaration
-  parsing identically. Holds for every accepted theme once `P1` is adopted; for the package's own
-  themes until then.
+  parsing identically. Holds for every accepted theme.
 - **M6b — No fetch.** With `extraCss` empty and the theme one of `defaultTheme`, `darkTheme` or
   `lightTheme`, `css` and both `.css` files hold no `@import`, `@font-face`, `url(`, `image-set(`,
   `src(` or `</style` sequence, in any case. Consumer-supplied token values are outside it.
@@ -384,7 +382,7 @@ Each invariant is checked by the acceptance criteria named in [`30-slices.md`](3
   contrast ratio of at least 4.5:1 against its background, and so do both preset themes; focus is
   visible on every link by an outline in `colorFocus`; source order is visual order at every width;
   every rendered link has a non-blank accessible name and every rendered `nav` a non-blank label
-  (with `P2`; see *Error semantics* for what holds without it).
+  (`P2`).
 - **M14 — Slots, `extraCss` and consumer-supplied token values are outside `M2`, `M5`, `M6b` and
   `M7`.** Those are stated for output with slots and `extraCss` empty and, for `M6b`, the package's own
   themes. A consumer that fills them owns what they contain.
@@ -407,22 +405,20 @@ Each invariant is checked by the acceptance criteria named in [`30-slices.md`](3
 
 | Code | Raised when | Not raised when |
 |---|---|---|
-| `token-invalid` | A supplied token value contains a blocked sequence, or (with `P1`) fails containment; also for a forged theme whose values fail either | A token is omitted (the default applies) |
+| `token-invalid` | A supplied token value contains a blocked sequence or fails containment; also for a forged theme whose values fail either | A token is omitted (the default applies) |
 | `href-scheme` | A typed `href` fails any step of `M3` | The href is in a slot (slots are not inspected) |
 | `current-not-unique` | Two or more entries in one row carry `current: true` | Each row has one, even if both rows do |
 | `nav-conflict` | `localNav` is non-empty and a nav slot is non-empty | Either is empty |
-| `text-empty` | **Proposed (`P2`).** `brand.text`, any link's `label`, or a supplied `labels.localNav` / `labels.ecosystem` is empty or whitespace-only | `meta` or `slogan` is empty (the element is omitted); a nav label is `undefined` (the default applies) |
+| `text-empty` | `brand.text`, any link's `label`, or a supplied `labels.localNav` / `labels.ecosystem` is empty or whitespace-only | `meta` or `slogan` is empty (the element is omitted); a nav label is `undefined` (the default applies) |
 
 Errors are collected, not short-circuited, in input order, each with a `path` naming the field.
 
-**`P2` — Proposed 2026-12-21, pending the owner's decision.** The brief promises an accessible
-masthead; the draft contract let a blank brand or label render an empty link, which has no accessible
-name. `P2` rejects blank brand text and link labels, and gives an explicitly supplied blank nav label
-the same answer rather than silently swapping in the default. **If `P2` is rejected**, the draft's
-behaviour stands: blank text renders an empty link, a blank nav label renders `aria-label=""`, and the
-brief's accessibility clause and `M13` are narrowed to say "when the consumer supplies non-blank
-text". Adopting `P2` adds `text-empty` to SubZeroDev.com's `U12` scaffold union (*SubZeroDev.com
-follow-ups*, below).
+**`P2` — adopted by the owner 2026-12-21.** The brief promises an accessible masthead; the draft
+contract let a blank brand or label render an empty link, which has no accessible name. `P2` rejects
+blank brand text and link labels, and gives an explicitly supplied blank nav label the same answer
+rather than silently swapping in the default. Rejected: rendering blank text as given and narrowing
+the brief's accessibility clause to "when the consumer supplies non-blank text". It adds `text-empty`
+to SubZeroDev.com's `U12` scaffold union (*SubZeroDev.com follow-ups*, below).
 
 ## The SubZeroDev preset
 
@@ -471,7 +467,7 @@ Not part of the contract; the fixtures the package's tests render.
 Compared with SubZeroDev.com's `U12`, `X2`, `X12`, `X13` and `S23.1` after PR #150 (merge
 `bffcd53`). Only differences that need a .com change are listed.
 
-1. **`MastheadError["code"]`** in `U12`'s scaffold gains `"text-empty"` if `P2` is adopted. No .com
+1. **`MastheadError["code"]`** in `U12`'s scaffold gains `"text-empty"` (`P2`). No .com
    input is blank, so `X13` stays green; the change is to the scaffold `S23.1` compares against.
 2. **`Theme`** in `U12`'s scaffold is `{ readonly tokens: Readonly<Record<string, string>> }`; this
    contract's is branded with a closed token set. `U12` says a rename alone changes no obligation, but
@@ -497,5 +493,5 @@ one theme block and loads no preset stylesheet; `U12`'s eight obligations each m
 - **R3 — Ecosystem entries.** Closed 2026-12-20: the three sites only. Retained so citations resolve.
 - **R4 — Token validation.** Closed 2026-12-20: the plan's blocklist. `P1` adds containment on top of
   it without replacing it.
-- **P1 — Declaration containment.** Proposed 2026-12-21; owner's decision open.
-- **P2 — `text-empty`.** Proposed 2026-12-21; owner's decision open.
+- **P1 — Declaration containment.** Adopted by the owner 2026-12-21. Retained so citations resolve.
+- **P2 — `text-empty`.** Adopted by the owner 2026-12-21. Retained so citations resolve.

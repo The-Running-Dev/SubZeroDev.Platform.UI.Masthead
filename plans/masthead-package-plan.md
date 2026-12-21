@@ -1,7 +1,7 @@
 # Plan: a general-purpose masthead package
 
 Status: approved by Ben 2026-12-20. Brief and contract written (PR #1); red-team amendments, slices
-and two open proposals (`P1`, `P2` in `design/20-contract.md`) added 2026-12-21. The .com amendment
+and two proposals (`P1`, `P2` in `design/20-contract.md`), both adopted by Ben 2026-12-21. The .com amendment
 landed in SubZeroDev.com PR #150 (merge `bffcd53`). Repository created; no package code written,
 nothing published.
 Basis: SubZeroDev.com `design/` at 489e9a6 (PRs 148 and 149 merged), the Journal's swizzled
@@ -63,7 +63,7 @@ consumer's to escape and gate, the same footing as `extraCss`.
 **Style injection (D2, decided 2026-12-20): typed theme tokens plus raw extra CSS.** Tokens
 (colours, font stacks, type scale, spacing) are emitted as CSS custom properties under the package
 prefix, with defaults, and validated: a value containing `url(`, `@import`, `;`, `{`, `}` or
-`</style` is rejected. (2026-12-21: the contract proposes a syntax check on top, `P1`, to keep each
+`</style` is rejected. (2026-12-21: a syntax check on top, `P1`, adopted by Ben, keeps each
 value inside its own declaration; the blocklist is unchanged.) A consumer can also set those properties in its own stylesheet, which is how
 the Journal maps light and dark modes. On top of that, an optional `extraCss` string is appended to
 the returned CSS verbatim. The package does not validate `extraCss`: its guarantees (nothing loads,
@@ -80,7 +80,7 @@ React; semver, with any change to the guarantees a major version; exact pins in 
 **Resolved 2026-12-20** by SubZeroDev.com PR #150 (merge `bffcd53`), which amended the brief, design,
 contract (`U12`, `X2`, `X12`, `X13`, `C17`, `C19`, `V4`) and `S23`. Kept below as the record of what it
 resolved. What remains after the 2026-12-21 package amendment is in `design/20-contract.md` §
-*SubZeroDev.com follow-ups*: the `U12` scaffold's error-code union (if `P2` is adopted) and its `Theme`
+*SubZeroDev.com follow-ups*: the `U12` scaffold's error-code union (`text-empty`, from `P2`) and its `Theme`
 shape.
 
 1. **Brief, non-goal exception** says the package "owns the masthead's markup, its styles and the
@@ -109,7 +109,7 @@ All five were .com `/contract` and `/design` work and had to land before S23; th
 
 - **M0. Package brief and design** in the new repo (opus/high): brief, contract with the
   guarantees above, slices. D1 to D4 are answered. Red-team amendments and `design/30-slices.md`
-  written 2026-12-21; `P1` and `P2` await decision.
+  written 2026-12-21; `P1` and `P2` adopted.
 - **M1. Create repo, scaffold, CI, release workflow** (sonnet/medium). Needs your go-ahead: it
   creates a public repository and an npm package name.
 - **M2. Core renderer + tests** (escaping, purity, prefix, token validation, forbidden-content

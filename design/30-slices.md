@@ -30,7 +30,7 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
 
 - S2.1 **Blocklist.** Each of `url(`, `URL(`, `@import`, `@IMPORT`, `;`, `{`, `}`, `</style`,
   `</STYLE` inside an otherwise valid value yields one `token-invalid` at `theme.<token>`.
-- S2.2 **Containment (`P1`, only if adopted).** Each of these yields `token-invalid`: `""`, `"   "`,
+- S2.2 **Containment (`P1`).** Each of these yields `token-invalid`: `""`, `"   "`,
   `rgb(1 2 3`, `rgb(1 2 3))`, `calc(1px + (2px)`, `[a`, `a]`, `"Inter`, `'Inter`, `"a\"` (escaped
   close), `red /*`, `red */`, `/* x */ red`, `"a/*b"`, `red\`, `red\\\`, a value with U+0009, U+000A,
   U+000C, U+000D, U+0000 or U+007F.
@@ -43,7 +43,7 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
   declaration is `--mh-<kebab-name>: <value>;` with `<value>` byte-identical to the source constant;
   snapshot taken before `P1` lands and unchanged after.
 - S2.5 **Containment property (`M6a`).** For each accepted value in S2.3 and each rejected value in
-  S2.2 (with `P1`), a test serializes a stylesheet containing that token between two sentinel
+  S2.2, a test serializes a stylesheet containing that token between two sentinel
   declarations and a sentinel rule, parses it with a CSS parser in the test, and finds both sentinels
   intact exactly when the value was accepted.
 - S2.6 **Hrefs admitted (`M3`).** Each passes for `brand.href`, `localNav[0].href` and
@@ -66,7 +66,7 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
 - S2.11 **Nav conflict.** Non-empty `localNav` plus non-empty `navHtml` (HTML) or `nav` (React) yields
   `nav-conflict`; either empty yields none. React `null`, `false`, `true`, `""` and `undefined` count as
   empty.
-- S2.12 **Blank text (`P2`, only if adopted).** `""` and `" "` in `brand.text`, `localNav[i].label`,
+- S2.12 **Blank text (`P2`).** `""` and `" "` in `brand.text`, `localNav[i].label`,
   `ecosystem[i].label`, `labels.localNav` and `labels.ecosystem` each yield `text-empty` at that path;
   `labels.*` omitted yields none and renders the default; empty `meta` and `slogan` yield none and omit
   their elements.

@@ -67,3 +67,22 @@ Both are development dependencies. Neither is imported by `src/`.
   not loaded" needs a build of its own: core then preset, preset then core, and core only. The consumer
   overrides are one selector on the masthead (`.consumer-element .mh-masthead`) and one on an ancestor
   below `html`, both allowed by *Theme precedence*, so a single page proves layer 3 in every build.
+
+## S8 (rendered-page audit)
+
+- **`axe-core` (exact `4.14.1`) as an optional peer dependency and an exact-pinned
+  development dependency.** It supplies the `color-contrast` rule, which resolves the effective
+  foreground and background colours through ancestors, opacity and alpha. Rejected: hand-rolled contrast
+  math (it would be the package's author's reading of the algorithm, and has to re-derive stacking,
+  alpha compositing and large-text thresholds); Lighthouse (a whole application and its own Chrome
+  launcher to reach one rule, and it audits a URL, not a page the caller's test already holds);
+  `pa11y` (it drives its own browser, so the caller could not hand it the `Page` their test is in);
+  `@axe-core/playwright` (a second package, and a second version to pin, for an `evaluate` call).
+- **`playwright` as an optional peer dependency (`>=1.40`) for the types of the `Page` the audit
+  receives, exact `1.63.0` as a development dependency (already present from S6.4).** The audit imports
+  only types from it, so a site pays no runtime cost. Rejected: depending on `playwright-core` (consumers
+  hold `playwright` or `@playwright/test`, and two copies of the types would not unify); accepting a
+  structural `Page`-like interface (a hand-written subset drifts from the real one and hides which calls the
+  audit relies on).
+- **Neither is bundled and `dependencies` stays empty.** Bundling `axe-core` (about 600 kB) and a browser
+  driver into a package every site installs, to serve the sites that run an audit, contradicts S1.2.

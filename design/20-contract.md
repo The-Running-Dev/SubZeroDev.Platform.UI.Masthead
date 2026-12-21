@@ -18,6 +18,11 @@ being a scaffold. What stays here after that is what the types cannot carry.
 > rule; themes and published constants are frozen at runtime; theme precedence is by specificity, not
 > stylesheet order (`M9`); blank brand text and link labels are rejected (`P2`, adopted 2026-12-21); the React
 > equivalence check compares parsed DOM rather than bytes; `R1` is closed from the Portfolio's source.
+> **Amended 2026-12-21 (audit)**: a fourth export path, `…/audit`, a rendered-page accessibility audit
+> (*Audit*, `M18`, slice `S8`). It is new public interface and optional-peer dependencies on `axe-core` and
+> `playwright`, requested by the owner from SubZeroDev.com's S23.11 hand review. No existing guarantee changes,
+> except that `M10` now says what adding an export path costs.
+>
 > Acceptance criteria for every guarantee are in [`30-slices.md`](30-slices.md). `P1` and `P2` were
 > both proposals and were adopted by the owner 2026-12-21.
 
@@ -25,7 +30,7 @@ being a scaffold. What stays here after that is what the types cannot carry.
 
 ## Package surface
 
-Three export paths and two static assets. Nothing else in the package is importable; `exports` in
+Four export paths and two static assets. Nothing else in the package is importable; `exports` in
 `package.json` is the canonical copy of this list once it exists.
 
 | Export path | Holds | React |
@@ -33,6 +38,7 @@ Three export paths and two static assets. Nothing else in the package is importa
 | `subzerodev-platform-ui-masthead` | The core: types, `defineTheme`, `renderMasthead`, `validateMasthead`, `mastheadCss`, `pageHeadingClass`, `classPrefix`, `defaultTheme` | No |
 | `subzerodev-platform-ui-masthead/react` | `Masthead`, `MastheadInputError`, the React wrapper | Yes |
 | `subzerodev-platform-ui-masthead/presets/subzerodev` | The SubZeroDev preset: ecosystem links, label, two themes | No |
+| `subzerodev-platform-ui-masthead/audit` | `auditMasthead`: the rendered-page accessibility audit (*Audit*) | No |
 | `subzerodev-platform-ui-masthead/masthead.css` | `mastheadCss(defaultTheme)`, as a file | — |
 | `subzerodev-platform-ui-masthead/presets/subzerodev.css` | The preset's themes as custom-property declarations, as a file | — |
 
@@ -44,6 +50,9 @@ Three export paths and two static assets. Nothing else in the package is importa
   Without the optional flag, npm 7 and later install a peer automatically, and SubZeroDev.com would
   get React in its tree for importing a function that never touches it. The core and the preset never
   import React, directly or transitively.
+- **`axe-core` and `playwright` are optional peer dependencies**, used only by `…/audit`. Without the
+  optional flag npm would install a browser automation library into every site that imports a function
+  that never touches it. The core, the preset and the React wrapper never import them or `…/audit`.
 - **ES modules only**, `"type": "module"`. Node 22 or later for the build and tests.
 - **`sideEffects`** lists only the two `.css` files.
 
@@ -101,6 +110,58 @@ no stylesheet: a React consumer loads `masthead.css` and, for SubZeroDev sites,
 **Slots.** `aside`, `nav`, `asideHtml` and `navHtml` are inserted where *Markup* says, and nothing
 about them is inspected, escaped or validated. A slot is **empty** when it is `undefined`, `null`,
 `false`, `true` or `""` (React), or `undefined` or `""` (HTML). An empty slot renders no wrapper.
+
+## Audit
+
+`…/audit` exports one function, declared in [`src/audit.ts`](../src/audit.ts):
+`auditMasthead(page, options?)`. It takes a Playwright `Page` already showing a built page that contains
+a masthead (the element with class `mh-masthead`) and returns
+`Promise<Result<AuditReport, AuditError>>`, the same `Result` shape as `renderMasthead`
+(`ok: true` with a `value`, or `ok: false` with **every** failure found, not the first). It exists because
+`M8` and `M13` are checked on the package's own CSS text and themes, not on a page a browser has laid
+out, and a site's own CSS can undo them. **Each consuming site must call it in its own tests; the
+package cannot enforce that.**
+
+Checks, in the order they run:
+
+1. **Contrast.** For each theme the caller lists (`options.themes`: `"light"` and `"dark"` set
+   `prefers-color-scheme`; `{ name, apply }` runs the caller's callback; default one pass over the page as
+   it is), axe-core's `color-contrast` rule runs scoped to the masthead. A violation is `contrast`.
+   Elements axe cannot decide (text over an image or gradient) are not failures; they are counted in the
+   report as `contrastIncomplete`.
+2. **Reduced motion.** With `reducedMotion: "reduce"`, every element in the masthead (the root and all
+   descendants) is checked, after hovering and focusing each link so triggered transitions start: the
+   running animations and transitions (`document.getAnimations()`), and the computed `transition` and
+   `animation`, must contain none of `transform`, `translate`, `scale`, `rotate`, `top`, `right`, `bottom`,
+   `left`, `inset` (and its longhands), or `all`. A failure is `motion`. A transition of colour is not
+   motion (`M8`). The same scan with `no-preference` is a control, reported as
+   `motionControlSawAnimation` (true when the page animates anything at all when allowed); it is never a
+   failure.
+3. **Keyboard.** At each width in `options.widths` (default 360 and 1280), the visible links in the
+   masthead are walked with the Tab key from the top of the page. Failures: `keyboard-unreachable` (a
+   visible link never received focus), `keyboard-order` (the order Tab visited them differs from DOM
+   order), `keyboard-visual-order` (DOM order differs from visual order: rows top to bottom, then left to
+   right, or right to left when the masthead's `direction` is `rtl`), and `focus-outline` (a focused link
+   has no outline: style `none`, zero width, a fully transparent colour, or a colour equal to its effective
+   background colour). Run once per theme.
+4. **Headings.** `heading-in-masthead` for any `h1`–`h6` or `[role="heading"]` inside the masthead.
+   `h1-count` when `options.requireSingleH1` (default `true`) is not `false` and the page does not hold
+   exactly one `h1`. The count is reported either way.
+
+Any other problem (no masthead on the page, `axe-core` not installed, the page closed) is one failure
+with code `setup`, never a throw. The function leaves the page's viewport as it found it and resets the
+media features it emulated (`reducedMotion`, and `colorScheme` when a theme named it) to the browser's
+default, which discards any emulation the caller had set.
+
+**Limits, stated in the README:** axe cannot resolve contrast over images or gradients (`contrastIncomplete`
+counts them); the keyboard check proves that Tab order, DOM order and visual order agree, not that the order
+is sensible; and the audit runs only if the consumer calls it.
+
+**Rejected:** a `heading` option that allows a masthead heading (the brand is a link, not a heading; see *Markup*);
+bundling `axe-core` and `playwright` as dependencies (a runtime dependency on a browser driver for sites
+that never audit; `dependencies` stays empty); a failure for the control seeing no motion (a masthead
+with none is the goal); an audit for the `…/react` wrapper separately (it audits the rendered page, so
+either renderer's output is the same input).
 
 ## Markup
 
@@ -264,8 +325,9 @@ Each invariant is checked by the acceptance criteria named in [`30-slices.md`](3
   *Theme precedence*. The core's declarations are zero-specificity; the preset's are not; a consumer
   declaration on `.mh-masthead` or a nearer ancestor wins over all of them in any stylesheet order.
 - **M10 — Guarantees are versioned.** Any change to an invariant, the markup, a class name, a token
-  name, the token validation rules, the error codes, the precedence layers or an export path is a
-  major version. The first release is `1.0.0`.
+  name, the token validation rules, the error codes, the precedence layers, or removing or changing an
+  export path is a major version. Adding an export path or an optional option is a minor version (amended
+  2026-12-21 for `…/audit`). The first release is `1.0.0`.
 - **M11 — No React outside `…/react`.** The core and the preset import nothing from React or React DOM.
 - **M12 — No SubZeroDev in the core.** No string containing `subzerodev` (any case) and no preset value
   appears in the core's source or output. Asserted over the built core, not the source alone.
@@ -291,6 +353,11 @@ Each invariant is checked by the acceptance criteria named in [`30-slices.md`](3
 - **M17 — The preset's ecosystem.** `SubZeroDev.com` (`https://subzerodev.com/`), `Journal`
   (`https://blog.subzerodev.com/`) and `Portfolio` (`https://portfolio.subzerodev.com/`), in that
   order: every `href` absolute `https:`, no two equal, none carrying `current`.
+- **M18 — The audit reports, never throws.** `auditMasthead` returns for every `Page` it is given,
+  including a page without a masthead, a closed page and a missing `axe-core`. Every failure it finds is
+  in `errors`, each with a code, a `path` naming the check, the theme and the width, and a message. A page
+  that passes every check returns `ok: true`. It leaves the viewport as it found it and leaves nothing in
+  the page: no element, attribute, stylesheet or global (`window.axe` is removed if the audit put it there).
 
 ## Error semantics
 

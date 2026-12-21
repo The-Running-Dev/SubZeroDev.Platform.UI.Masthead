@@ -16,9 +16,9 @@ const npm = (args: string[], options: { cwd: string; encoding?: "utf8"; stdio?: 
 const posix = (p: string) => p.split(path.sep).join("/");
 
 describe("S1.1 export surface", () => {
-  it("declares exactly the three entry points and two css assets", () => {
+  it("declares exactly the four entry points and two css assets", () => {
     expect(Object.keys(pkg.exports).sort()).toEqual(
-      [".", "./masthead.css", "./presets/subzerodev", "./presets/subzerodev.css", "./react"].sort(),
+      [".", "./audit", "./masthead.css", "./presets/subzerodev", "./presets/subzerodev.css", "./react"].sort(),
     );
   });
   it("lists only the two css files in sideEffects", () => {
@@ -35,6 +35,17 @@ describe("S1.2 dependencies", () => {
       expect(pkg.peerDependencies[name]).toBe("^18.2.0 || ^19.0.0");
       expect(pkg.peerDependenciesMeta[name]).toEqual({ optional: true });
     }
+  });
+});
+
+describe("S8.1 audit surface", () => {
+  it("declares axe-core and playwright as optional peers, and no dependency", () => {
+    for (const name of ["axe-core", "playwright"]) {
+      expect(pkg.peerDependencies[name], name).toEqual(expect.any(String));
+      expect(pkg.peerDependenciesMeta[name], name).toEqual({ optional: true });
+    }
+    expect(pkg.dependencies ?? {}).toEqual({});
+    expect(pkg.exports["./audit"]).toEqual({ types: "./dist/audit.d.ts", default: "./dist/audit.js" });
   });
 });
 
@@ -63,6 +74,8 @@ describe("packed tarball", () => {
       // The react entry imports react, an optional peer that S1.3 deliberately leaves uninstalled.
       import.meta.resolve("${NAME}/react");
       await import("${NAME}/presets/subzerodev");
+      // The audit loads axe-core on demand, so importing it needs no browser library installed.
+      await import("${NAME}/audit");
       import.meta.resolve("${NAME}/masthead.css");
       import.meta.resolve("${NAME}/presets/subzerodev.css");
     `);
@@ -117,6 +130,21 @@ describe("S1.4 import graph", () => {
   });
   it.each(["index.js", "presets/subzerodev.js"])("%s reaches no react module", (entry) => {
     expect(reachable(entry)).toEqual([]);
+  });
+  it.each(["index.js", "presets/subzerodev.js", "react/index.js"])("S8.1 %s reaches neither the audit, axe-core nor playwright", (entry) => {
+    const seen = new Set<string>();
+    const hits: string[] = [];
+    const walk = (file: string) => {
+      if (seen.has(file)) return;
+      seen.add(file);
+      for (const m of readFileSync(file, "utf8").matchAll(IMPORT_RE)) {
+        const spec = m[1]!;
+        if (/(^|\/)audit(\.js)?$/.test(spec) || /^(axe-core|playwright)(\/|$)/.test(spec)) hits.push(spec);
+        else if (spec.startsWith(".")) walk(path.resolve(path.dirname(file), spec));
+      }
+    };
+    walk(path.join(dist, entry));
+    expect(hits).toEqual([]);
   });
   it("the detector flags a react import", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "mh-det-"));

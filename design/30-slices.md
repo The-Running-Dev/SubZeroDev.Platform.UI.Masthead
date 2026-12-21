@@ -125,8 +125,8 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
 - S5.4 **Slots after hydration.** A fixture renders on the server with an `aside` holding a button and a
   `nav` holding a toggle, hydrates with `hydrateRoot` in a browser, and both handlers fire after
   hydration with no hydration warning in the console.
-- S5.5 Settle `R2`: read `react` and `react-dom` versions from the Journal's pinned template image and
-  record them; widen the range only if one falls outside it.
+- S5.5 S5.1 and S5.4 also run against React and React DOM `19.1.1` (the Journal's resolved pair) and
+  `19.2.0` (the Portfolio's), per contract `R2`.
 
 ## S6 — SubZeroDev preset
 

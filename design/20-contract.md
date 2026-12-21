@@ -40,10 +40,10 @@ Three export paths and two static assets. Nothing else in the package is importa
 
 - **No runtime dependencies.** `dependencies` is empty.
 - **React and React DOM are optional peer dependencies** (`peerDependencies` plus
-  `peerDependenciesMeta.<name>.optional: true`), range `^18.2.0 || ^19.0.0` (`R2`). Without the optional
-  flag, npm 7 and later install a peer automatically, and SubZeroDev.com would get React in its tree for
-  importing a function that never touches it. The core and the preset never import React, directly or
-  transitively.
+  `peerDependenciesMeta.<name>.optional: true`), range `^18.2.0 || ^19.0.0` (`R2`, closed).
+  Without the optional flag, npm 7 and later install a peer automatically, and SubZeroDev.com would
+  get React in its tree for importing a function that never touches it. The core and the preset never
+  import React, directly or transitively.
 - **ES modules only**, `"type": "module"`. Node 22 or later for the build and tests.
 - **`sideEffects`** lists only the two `.css` files.
 
@@ -465,7 +465,8 @@ Not part of the contract; the fixtures the package's tests render.
 ## SubZeroDev.com follow-ups
 
 Compared with SubZeroDev.com's `U12`, `X2`, `X12`, `X13` and `S23.1` after PR #150 (merge
-`bffcd53`). Only differences that need a .com change are listed.
+`bffcd53`). Only differences that need a .com change are listed. **Both are made in SubZeroDev.com
+PR #151**, open 2026-12-21.
 
 1. **`MastheadError["code"]`** in `U12`'s scaffold gains `"text-empty"` (`P2`). No .com
    input is blank, so `X13` stays green; the change is to the scaffold `S23.1` compares against.
@@ -482,14 +483,14 @@ one theme block and loads no preset stylesheet; `U12`'s eight obligations each m
 
 - **R1 — The Portfolio's masthead.** Closed 2026-12-21 from `AbsoluteZeroDev/SubZeroDev.Portfolio` at
   `9e2df72` (`src/theme/Navbar/index.tsx`, `src/theme/Navbar/MobileSidebar/`, `docusaurus.config.ts`).
-- **R2 — React peer range.** The Portfolio resolves `react` and `react-dom` `19.2.0` (its
-  `pnpm-lock.yaml` at `9e2df72`). The Journal builds on
-  `ghcr.io/the-running-dev/docs-template@sha256:f2e9df53…`; that image's layers could not be read from
-  the session that wrote this (the registry's blob host is outside its network allowance). The
-  template's `pnpm-lock.yaml` has resolved `react` and `react-dom` `19.1.1` in every commit since
-  2026-07-24, but no record ties the digest to a commit. **Settled when** the React-wrapper slice reads
-  `node_modules/react/package.json` and `node_modules/react-dom/package.json` from that exact image.
-  The range `^18.2.0 || ^19.0.0` covers both 19.1.1 and 19.2.0, so the range is not expected to move.
+- **R2 — React peer range.** Closed 2026-12-21. The Portfolio resolves `react` and `react-dom`
+  `19.2.0` (its `pnpm-lock.yaml` at `9e2df72`). The Journal builds on
+  `ghcr.io/the-running-dev/docs-template@sha256:f2e9df53…`, which the registry serves as the tag
+  `1.0.0-cb9e2a5` (manifest digest compared directly). That tag is the template's release build of commit
+  `cb9e2a5`, whose Dockerfile installs with `pnpm install --frozen-lockfile` and whose `pnpm-lock.yaml`
+  resolves `react` and `react-dom` `19.1.1`. The image's layers were not read (the registry's blob host is
+  outside the session's network allowance); the versions follow from the digest-to-tag match and the
+  frozen install. The range `^18.2.0 || ^19.0.0` covers both pairs and stands.
 - **R3 — Ecosystem entries.** Closed 2026-12-20: the three sites only. Retained so citations resolve.
 - **R4 — Token validation.** Closed 2026-12-20: the plan's blocklist. `P1` adds containment on top of
   it without replacing it.

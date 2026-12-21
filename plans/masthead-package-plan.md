@@ -81,7 +81,7 @@ React; semver, with any change to the guarantees a major version; exact pins in 
 contract (`U12`, `X2`, `X12`, `X13`, `C17`, `C19`, `V4`) and `S23`. Kept below as the record of what it
 resolved. What remains after the 2026-12-21 package amendment is in `design/20-contract.md` §
 *SubZeroDev.com follow-ups*: the `U12` scaffold's error-code union (`text-empty`, from `P2`) and its `Theme`
-shape.
+shape, both made in SubZeroDev.com PR #151.
 
 1. **Brief, non-goal exception** says the package "owns the masthead's markup, its styles and the
    ecosystem link row". Under the amendment, styles are package defaults plus injected tokens, and
@@ -117,7 +117,7 @@ All five were .com `/contract` and `/design` work and had to land before S23; th
 - **M3. React wrapper** on its own export path.
 - **M4. SubZeroDev preset** (per D1).
 - **M5. First release** (tag, npm publish). Needs your go-ahead: publishing is outward-facing.
-- **.com:** contract/design amendment done (PR #150); the two follow-ups in the contract, then S23
+- **.com:** contract/design amendment done (PR #150); the two follow-ups in PR #151, then S23
   against the published release.
 - **Journal, Portfolio:** adopt via the React wrapper (their own slices).
 
@@ -135,5 +135,5 @@ All five were .com `/contract` and `/design` work and had to land before S23; th
   Journal's light/dark modes and React controls need anyway, so most of the cost is paid regardless.
 - Token injection widens what .com must gate. The package validates values, but .com's own
   `P1`–`P5` checks still run over what it inlines; `P2`–`P4` have no gate yet (U9).
-- Not verified: any live rendering; the Journal's resolved React version inside its pinned template
-  image (contract `R2`).
+- Not verified: any live rendering. The Journal's React (19.1.1) is inferred from its image digest's
+  tag and the template's frozen lockfile, not read from the image's layers (contract `R2`).

@@ -1,5 +1,4 @@
-import { kebab, tokenNames, validateTokens } from "./theme.js";
-import { defaultTheme } from "./theme.js";
+import { declarations, defaultTheme, validateTokens } from "./theme.js";
 import type { MastheadError, MastheadInput, MastheadLink, RenderedMasthead, Result, Theme } from "./types.js";
 import { validateMasthead } from "./validate.js";
 
@@ -36,10 +35,7 @@ const rules: readonly (readonly [cls: string, css: string])[] = [
 ];
 const pageHeadingRule = `.${pageHeadingClass}{color:var(--mh-color-text);font-size:var(--mh-size-page-heading)}`;
 
-function themeBlock(theme: Theme): string {
-  const t = theme.tokens as Record<string, string>;
-  return `:where(:root){${tokenNames.map((n) => `--mh-${kebab(n)}: ${t[n]};`).join("")}}`;
-}
+const themeBlock = (theme: Theme): string => `:where(:root){${declarations(theme)}}`;
 
 function stylesheet(theme: Theme, present: ReadonlySet<string> | "all", extraCss: string): string {
   const parts = [themeBlock(theme)];

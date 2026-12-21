@@ -81,7 +81,7 @@ export function validateTokens(tokens: unknown): MastheadError[] {
 
 const defaults: FullTokens = {
   colorBackground: "#ffffff",
-  colorText: "#111113",
+  colorText: "#15181c",
   colorTextMuted: "#55555c",
   colorRule: "#d4d4d8",
   colorLink: "#0b57d0",
@@ -93,7 +93,7 @@ const defaults: FullTokens = {
   sizeSmall: "0.875rem",
   sizePageHeading: "1.75rem",
   spaceGutter: "1rem",
-  spaceGap: "0.75rem",
+  spaceGap: "0.7rem",
 };
 
 /**
@@ -136,4 +136,10 @@ export function defineTheme(tokens: ThemeTokens): Result<Theme> {
   }
   if (errors.length > 0) return { ok: false, errors };
   return { ok: true, value: buildTheme(copy as ThemeTokens) };
+}
+
+/** A theme's custom-property declarations, `--mh-<kebab-name>: <value>;` each, in token order. */
+export function declarations(theme: Theme): string {
+  const t = theme.tokens as Record<string, string>;
+  return tokenNames.map((n) => `--mh-${kebab(n)}: ${t[n]};`).join("");
 }

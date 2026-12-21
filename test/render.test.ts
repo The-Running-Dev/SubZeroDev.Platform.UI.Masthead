@@ -8,6 +8,7 @@ import { classPrefix, defaultTheme, mastheadCss, pageHeadingClass, renderMasthea
 import type { MastheadInput, Theme } from "../src/index.js";
 import { tokenNames, kebab } from "../src/theme.js";
 import { admittedHrefs, rejectedHrefs } from "./corpus.js";
+import { contrast, themeContrasts } from "./contrast.js";
 import { fixtures, slotFree } from "./fixtures.js";
 
 const require = createRequire(import.meta.url);
@@ -212,17 +213,6 @@ describe("S4.8 no preset in the core (M12)", () => {
     expect(v.html + v.css).not.toMatch(/subzerodev/i);
   });
 });
-
-function contrast(a: string, b: string): number {
-  const lum = (hex: string) => {
-    const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-    return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
-  };
-  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
-  return (hi! + 0.05) / (lo! + 0.05);
-}
-export const themeContrasts = (t: Theme) =>
-  (["colorText", "colorTextMuted", "colorLink"] as const).map((k) => contrast(t.tokens[k], t.tokens.colorBackground));
 
 describe("S4.9 contrast (M13)", () => {
   it("defaultTheme text and link colours reach 4.5:1", () => {

@@ -2,6 +2,7 @@ import * as csstree from "css-tree";
 import { describe, expect, it } from "vitest";
 import { defaultTheme, defineTheme, renderMasthead, validateMasthead } from "../src/index.js";
 import type { MastheadContent, MastheadError } from "../src/index.js";
+import { admitted, rejected } from "./hrefCorpus.js";
 
 const base: MastheadContent = { brand: { text: "Brand", href: "/" } };
 const pairs = (errors: readonly MastheadError[]) => errors.map((e) => `${e.code}@${e.path}`);
@@ -125,15 +126,6 @@ describe("S2.5 containment property (M6a)", () => {
 });
 
 describe("S2.6 / S2.7 hrefs (M3)", () => {
-  const admitted = [
-    "https://a.example/", "HTTPS://a.example/x?y#z", "http://a.example", "mailto:a@example.com",
-    "MAILTO:a@example.com", "/", "/x/y", "./", "./x", "../x", ".", "..", "?q=1", "#section",
-  ];
-  const rejected = [
-    "", " /x", "/x ", "\t/x", "/x\n", "java\tscript:alert(1)", "/\\host", "\\\\host", "//host", "///host",
-    "https:host", "https:/host", "javascript:alert(1)", "JavaScript:x", "data:text/html,x", "blob:x",
-    "ftp://a.example", "about/", "x:y", "https://", "/x\u0000y", "/x\u007fy",
-  ];
   const places = [
     ["brand.href", (href: string): MastheadContent => ({ brand: { text: "B", href } })],
     ["localNav[0].href", (href: string): MastheadContent => ({ ...base, localNav: [{ href, label: "L" }] })],

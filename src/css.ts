@@ -6,10 +6,14 @@ const v = (name: string): string => `var(--${classPrefix}${name})`;
 const focus = (sel: string): string =>
   `${sel}:focus-visible{outline:2px solid ${v("color-focus")};outline-offset:2px}`;
 
+/** A theme as `--mh-<kebab>: <value>;` declarations, byte for byte as supplied. */
+export function declarations(theme: Theme): string {
+  return tokenNames.map((n) => `--${classPrefix}${kebab(n)}: ${theme.tokens[n]};`).join("");
+}
+
 /** Layer 0 of the theme precedence: zero specificity, so any consumer or preset declaration wins. */
 export function themeBlock(theme: Theme): string {
-  const decls = tokenNames.map((n) => `--${classPrefix}${kebab(n)}: ${theme.tokens[n]};`).join("");
-  return `:where(:root){${decls}}`;
+  return `:where(:root){${declarations(theme)}}`;
 }
 
 type Rule = { readonly cls: string; readonly rules: readonly string[]; readonly motion?: string };

@@ -56,43 +56,19 @@ The token names are the keys of `ThemeTokens` there; `defaultTheme` and its valu
 [`src/theme.ts`](../src/theme.ts). Slice S4 chose neutral default values (white background, `#111113`
 text, a blue link) because the contract names none; they are a theme, not a guarantee beyond `M13`.
 
-```ts
-// ── React wrapper (…/react) ──────────────────────────────────────────────
+**React wrapper** (`…/react`): `LinkComponent`, `MastheadProps`, `MastheadInputError` and `Masthead` are declared in
+[`src/react/index.ts`](../src/react/index.ts).
 
-export type LinkComponent = (props: {
-  readonly className: string;
-  readonly href: string;
-  readonly "aria-current"?: "page";
-  readonly children: React.ReactNode;
-}) => React.ReactNode;
-
-export type MastheadProps = MastheadContent & {
-  readonly aside?: React.ReactNode;
-  readonly nav?: React.ReactNode;
-  readonly linkAs?: LinkComponent;   // default: a plain <a>
-};
-
-export declare class MastheadInputError extends Error {
-  readonly errors: readonly MastheadError[];
-}
-```
-
-```ts
-// ── SubZeroDev preset (…/presets/subzerodev) ─────────────────────────────
-
-export declare const ecosystem: readonly MastheadLink[];   // frozen; no entry carries `current`
-export declare const ecosystemLabel: string;
-export declare const darkTheme: Theme;
-export declare const lightTheme: Theme;
-```
+**SubZeroDev preset** (`…/presets/subzerodev`): `ecosystem`, `ecosystemLabel`, `darkTheme` and `lightTheme` are declared in
+[`src/presets/subzerodev.ts`](../src/presets/subzerodev.ts), which is also the one home of the transcribed values.
 
 ## Public signatures
 
 **Core signatures** are declared in [`src/index.ts`](../src/index.ts): `classPrefix` and `pageHeadingClass`
 ([`src/classes.ts`](../src/classes.ts)), `defaultTheme` and `defineTheme` ([`src/theme.ts`](../src/theme.ts)),
 `validateMasthead` ([`src/validate.ts`](../src/validate.ts)), `renderMasthead` ([`src/render.ts`](../src/render.ts)),
-`mastheadCss` ([`src/css.ts`](../src/css.ts)). The React wrapper and the preset below stay scaffolds until
-their slices.
+`mastheadCss` ([`src/css.ts`](../src/css.ts)). The React wrapper and the preset are
+declared in `src/react` and `src/presets`, described above.
 
 **`defineTheme`** reads each supplied token once, validates it (*Token validation*), and on success
 returns a new theme whose `tokens` object is a fresh copy of the default values merged with the

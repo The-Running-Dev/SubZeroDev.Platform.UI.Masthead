@@ -34,3 +34,19 @@ dependencies*). None is a runtime dependency.
   check the package against its own author's reading of the spec).
 
 Both are development dependencies. Neither is imported by `src/`.
+
+## S5 (React wrapper)
+
+- **`react` and `react-dom` 19.2.0 (exact), with `@types/react` and `@types/react-dom`**, as development
+  dependencies: the types for `src/react`, and the Portfolio's resolved pair (`R2`). They stay optional
+  peers for consumers.
+- **React 18.2.0 and 19.1.1 are installed by `scripts/test.mjs` into `.react-matrix/<version>/`
+  (git-ignored) and aliased in by `vitest.config.ts`**, and `npm test` runs `test/react` against each
+  (S5.1, S5.5). Rejected: npm aliases such as `react18@npm:react@18.2.0` (the aliased `react-dom`
+  still requires `react` by its real name and so loads the root copy, mixing two Reacts in one run);
+  a Vitest workspace with one project per version (the same resolution problem); one CI job per version
+  (the shared workflow is not ours to fork).
+- **`jsdom`** for the hydration test (S5.4). Deviation from S5.4's "in a browser": it is a DOM, not a
+  browser engine, but it runs real `hydrateRoot`, real event dispatch and React's own hydration warnings,
+  and needs no browser download in CI. Rejected for now: Playwright (adds a browser install to the shared
+  CI workflow). S6.4 needs a real browser and will bring Playwright; S5.4 can move onto it then.

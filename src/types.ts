@@ -32,6 +32,7 @@ export type ThemeTokens = {
   readonly sizeSmall?: string;
   readonly sizePageHeading?: string;
   readonly spaceGutter?: string;
+  readonly spaceInlineInset?: string;
   readonly spaceGap?: string;
 };
 

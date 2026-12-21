@@ -29,6 +29,7 @@ const shared = {
   sizeSlogan: "clamp(1.05rem, 1.6vw, 1.2rem)",
   sizeSmall: "0.8rem",
   spaceGutter: "1.618rem",
+  spaceInlineInset: "1.618rem",
   spaceGap: "0.8rem",
 } as const;
 

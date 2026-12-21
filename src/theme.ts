@@ -17,6 +17,7 @@ export const tokenNames = [
   "sizeSmall",
   "sizePageHeading",
   "spaceGutter",
+  "spaceInlineInset",
   "spaceGap",
 ] as const satisfies readonly TokenName[];
 
@@ -97,6 +98,7 @@ const defaults: Required<ThemeTokens> = {
   sizeSmall: "0.875rem",
   sizePageHeading: "clamp(1.5rem, 3vw, 2.25rem)",
   spaceGutter: "1rem",
+  spaceInlineInset: "1rem",
   spaceGap: "0.75rem",
 };
 

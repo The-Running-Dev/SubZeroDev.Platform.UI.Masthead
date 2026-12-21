@@ -23,7 +23,7 @@ const rules: readonly Rule[] = [
   {
     cls: "mh-masthead",
     rules: [
-      `.mh-masthead{box-sizing:border-box;padding:${v("space-gutter")};background:${v("color-background")};color:${v("color-text")};font-family:${v("font-body")}}`,
+      `.mh-masthead{box-sizing:border-box;padding:${v("space-gutter")} ${v("space-inline-inset")};background:${v("color-background")};color:${v("color-text")};font-family:${v("font-body")}}`,
     ],
   },
   {

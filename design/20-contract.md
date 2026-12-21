@@ -56,26 +56,8 @@ The token names are the keys of `ThemeTokens` there; `defaultTheme` and its valu
 [`src/theme.ts`](../src/theme.ts). Slice S4 chose neutral default values (white background, `#111113`
 text, a blue link) because the contract names none; they are a theme, not a guarantee beyond `M13`.
 
-```ts
-// ── React wrapper (…/react) ──────────────────────────────────────────────
-
-export type LinkComponent = (props: {
-  readonly className: string;
-  readonly href: string;
-  readonly "aria-current"?: "page";
-  readonly children: React.ReactNode;
-}) => React.ReactNode;
-
-export type MastheadProps = MastheadContent & {
-  readonly aside?: React.ReactNode;
-  readonly nav?: React.ReactNode;
-  readonly linkAs?: LinkComponent;   // default: a plain <a>
-};
-
-export declare class MastheadInputError extends Error {
-  readonly errors: readonly MastheadError[];
-}
-```
+**React wrapper** (`…/react`): `LinkComponent`, `MastheadProps`, `MastheadInputError` and `Masthead` are declared in
+[`src/react/index.ts`](../src/react/index.ts).
 
 ```ts
 // ── SubZeroDev preset (…/presets/subzerodev) ─────────────────────────────

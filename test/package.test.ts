@@ -60,7 +60,8 @@ describe("packed tarball", () => {
   it("S1.1 resolves every declared path", () => {
     run(`
       await import("${NAME}");
-      await import("${NAME}/react");
+      // The react entry imports react, an optional peer that S1.3 deliberately leaves uninstalled.
+      import.meta.resolve("${NAME}/react");
       await import("${NAME}/presets/subzerodev");
       import.meta.resolve("${NAME}/masthead.css");
       import.meta.resolve("${NAME}/presets/subzerodev.css");

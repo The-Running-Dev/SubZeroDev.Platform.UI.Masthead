@@ -51,3 +51,12 @@ dependencies*). None is a runtime dependency.
   and skips itself, visibly, where there is none; it ran in the session that wrote it and does not run in
   the shared GitHub workflow. Rejected: a `playwright` dev dependency, because a browser download in
   every CI run is a cost the shared workflow does not carry. Revisit when S6.4 needs it anyway.
+
+## S6
+
+- **The Docusaurus precedence fixture installs Docusaurus 3 into a scratch directory at test time; it is
+  not a dependency of this package.** `npm run test:docusaurus` runs it (an install and five production
+  builds, about 70 seconds); `npm run ci` does not. Rejected: a Docusaurus dev dependency (hundreds of
+  packages in every install for one slice's check); a hand-written cascade test in a bare browser page
+  (it would not exercise Docusaurus's own stylesheet ordering, which is the thing S6.4 exists to cover);
+  folding it into `ci` (the shared workflow installs no browser, so it would skip there anyway).

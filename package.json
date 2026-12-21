@@ -52,7 +52,8 @@
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
     "test": "npm run build && vitest run",
-    "ci": "npm run typecheck && npm test"
+    "ci": "npm run typecheck && npm test",
+    "test:docusaurus": "npm run build && MH_DOCUSAURUS=1 vitest run test/docusaurus.test.ts"
   },
   "devDependencies": {
     "@types/css-tree": "^3.2.0",

@@ -1,0 +1,83 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`S4.3 determinism (M1) > apex: two renders are byte-identical and match the snapshot 1`] = `
+{
+  "css": ":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #4b4b55;--mh-color-rule: #c9c9d1;--mh-color-link: #1d4ed8;--mh-color-focus: #1d4ed8;--mh-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: clamp(1.5rem, 3vw, 2.25rem);--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{box-sizing:border-box;padding:var(--mh-space-gutter);background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{min-width:0}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;line-height:1.2;text-decoration:none}
+.mh-brand:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-meta{margin:.25rem 0 0;color:var(--mh-color-text-muted);font-family:var(--mh-font-mono);font-size:var(--mh-size-small)}
+.mh-slogan{margin:.25rem 0 0;color:var(--mh-color-text-muted);font-size:var(--mh-size-slogan)}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-ecosystem{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap)}
+.mh-local{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap);margin-top:var(--mh-space-gap)}
+.mh-link{color:var(--mh-color-link);font-size:var(--mh-size-small);text-decoration:underline}
+.mh-link[aria-current="page"]{color:var(--mh-color-text);font-weight:700;text-decoration:none}
+.mh-link:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{margin:var(--mh-space-gap) 0 0;color:var(--mh-color-text);font-family:var(--mh-font-body);font-size:var(--mh-size-page-heading);line-height:1.2}
+@media (prefers-reduced-motion:no-preference){.mh-brand{transition:color .15s ease}.mh-link{transition:color .15s ease}}",
+  "html": "<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="./">Apex</a><p class="mh-meta">A line of meta</p><p class="mh-slogan">A slogan</p></div><div class="mh-aside"><nav class="mh-ecosystem" aria-label="Sites"><a class="mh-link" href="https://one.example/" aria-current="page">One</a><a class="mh-link" href="https://two.example/">Two</a><a class="mh-link" href="https://three.example/">Three</a></nav></div></div><nav class="mh-local" aria-label="Site navigation"><a class="mh-link" href="#one">One</a><a class="mh-link" href="#two" aria-current="page">Two</a><a class="mh-link" href="#three">Three</a></nav><hr class="mh-rule"></header>",
+}
+`;
+
+exports[`S4.3 determinism (M1) > brandOnly: two renders are byte-identical and match the snapshot 1`] = `
+{
+  "css": ":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #4b4b55;--mh-color-rule: #c9c9d1;--mh-color-link: #1d4ed8;--mh-color-focus: #1d4ed8;--mh-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: clamp(1.5rem, 3vw, 2.25rem);--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{box-sizing:border-box;padding:var(--mh-space-gutter);background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{min-width:0}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;line-height:1.2;text-decoration:none}
+.mh-brand:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{margin:var(--mh-space-gap) 0 0;color:var(--mh-color-text);font-family:var(--mh-font-body);font-size:var(--mh-size-page-heading);line-height:1.2}
+@media (prefers-reduced-motion:no-preference){.mh-brand{transition:color .15s ease}}",
+  "html": "<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="/">Brand</a></div></div><hr class="mh-rule"></header>",
+}
+`;
+
+exports[`S4.3 determinism (M1) > journal: two renders are byte-identical and match the snapshot 1`] = `
+{
+  "css": ":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #4b4b55;--mh-color-rule: #c9c9d1;--mh-color-link: #1d4ed8;--mh-color-focus: #1d4ed8;--mh-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: clamp(1.5rem, 3vw, 2.25rem);--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{box-sizing:border-box;padding:var(--mh-space-gutter);background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{min-width:0}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;line-height:1.2;text-decoration:none}
+.mh-brand:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-meta{margin:.25rem 0 0;color:var(--mh-color-text-muted);font-family:var(--mh-font-mono);font-size:var(--mh-size-small)}
+.mh-slogan{margin:.25rem 0 0;color:var(--mh-color-text-muted);font-size:var(--mh-size-slogan)}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-ecosystem{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap)}
+.mh-link{color:var(--mh-color-link);font-size:var(--mh-size-small);text-decoration:underline}
+.mh-link[aria-current="page"]{color:var(--mh-color-text);font-weight:700;text-decoration:none}
+.mh-link:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-nav-slot{margin-top:var(--mh-space-gap)}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{margin:var(--mh-space-gap) 0 0;color:var(--mh-color-text);font-family:var(--mh-font-body);font-size:var(--mh-size-page-heading);line-height:1.2}
+@media (prefers-reduced-motion:no-preference){.mh-brand{transition:color .15s ease}.mh-link{transition:color .15s ease}}",
+  "html": "<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="https://blog.example/">Journal</a><p class="mh-meta">meta</p><p class="mh-slogan">slogan</p></div><div class="mh-aside"><nav class="mh-ecosystem" aria-label="Related sites"><a class="mh-link" href="https://one.example/">One</a><a class="mh-link" href="https://two.example/" aria-current="page">Two</a><a class="mh-link" href="https://three.example/">Three</a></nav><div class="mh-aside-slot"><button>aside</button></div></div></div><div class="mh-nav-slot"><div>nav</div></div><hr class="mh-rule"></header>",
+}
+`;
+
+exports[`S4.3 determinism (M1) > portfolio: two renders are byte-identical and match the snapshot 1`] = `
+{
+  "css": ":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #4b4b55;--mh-color-rule: #c9c9d1;--mh-color-link: #1d4ed8;--mh-color-focus: #1d4ed8;--mh-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: clamp(1.5rem, 3vw, 2.25rem);--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{box-sizing:border-box;padding:var(--mh-space-gutter);background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{min-width:0}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;line-height:1.2;text-decoration:none}
+.mh-brand:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-ecosystem{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap)}
+.mh-link{color:var(--mh-color-link);font-size:var(--mh-size-small);text-decoration:underline}
+.mh-link[aria-current="page"]{color:var(--mh-color-text);font-weight:700;text-decoration:none}
+.mh-link:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-nav-slot{margin-top:var(--mh-space-gap)}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{margin:var(--mh-space-gap) 0 0;color:var(--mh-color-text);font-family:var(--mh-font-body);font-size:var(--mh-size-page-heading);line-height:1.2}
+@media (prefers-reduced-motion:no-preference){.mh-brand{transition:color .15s ease}.mh-link{transition:color .15s ease}}",
+  "html": "<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="/">Portfolio</a></div><div class="mh-aside"><nav class="mh-ecosystem" aria-label="Related sites"><a class="mh-link" href="https://one.example/">One</a><a class="mh-link" href="https://two.example/">Two</a><a class="mh-link" href="https://three.example/" aria-current="page">Three</a></nav></div></div><div class="mh-nav-slot"><div>nav</div></div><hr class="mh-rule"></header>",
+}
+`;

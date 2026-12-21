@@ -257,3 +257,22 @@ describe("never throws", () => {
     }
   });
 });
+
+describe("inline inset", () => {
+  it("pads blocks with spaceGutter and the inline sides with spaceInlineInset", () => {
+    expect(mastheadCss()).toContain(".mh-masthead{box-sizing:border-box;padding:var(--mh-space-gutter) var(--mh-space-inline-inset);");
+  });
+
+  it("lets a host zero the inline inset through its theme alone", () => {
+    const r = defineTheme({ ...darkTheme.tokens, spaceInlineInset: "0" });
+    if (!r.ok) throw new Error("theme should be valid");
+    expect(mastheadCss(r.value)).toContain("--mh-space-inline-inset: 0;");
+    expect(mastheadCss(r.value)).toContain("--mh-space-gutter: 1.618rem;");
+  });
+
+  it("keeps today's inline inset by default in the default theme and both presets", () => {
+    expect(defaultTheme.tokens.spaceInlineInset).toBe(defaultTheme.tokens.spaceGutter);
+    expect(darkTheme.tokens.spaceInlineInset).toBe(darkTheme.tokens.spaceGutter);
+    expect(lightTheme.tokens.spaceInlineInset).toBe(lightTheme.tokens.spaceGutter);
+  });
+});

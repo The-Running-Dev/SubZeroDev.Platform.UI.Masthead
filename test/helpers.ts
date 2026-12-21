@@ -3,6 +3,7 @@ import { parseFragment } from "parse5";
 import type { DefaultTreeAdapterMap } from "parse5";
 import { renderMasthead } from "../src/index.js";
 import type { MastheadInput } from "../src/index.js";
+import { darkTheme, ecosystem, ecosystemLabel } from "../src/presets/subzerodev.js";
 
 type Node = DefaultTreeAdapterMap["node"];
 type Element = DefaultTreeAdapterMap["element"];
@@ -67,4 +68,18 @@ export const fixtures: Record<string, MastheadInput> = {
 export const slotFree = (input: MastheadInput): MastheadInput => {
   const { slots: _slots, ...rest } = input;
   return rest;
+};
+
+/** Marks one entry of a list current, the way each consumer does with the preset's `ecosystem`. */
+export const markCurrent = (label: string) => ecosystem.map((e) => (e.label === label ? { ...e, current: true } : e));
+
+/** S7.1: SubZeroDev.com's input shape, with the preset. Not core-only, so S4.8 does not run on it. */
+export const apexWithPreset: MastheadInput = {
+  brand: { text: "SubZeroDev", href: "./" },
+  meta: "A meta line",
+  slogan: "A slogan",
+  localNav: ["One", "Two", "Three", "Four"].map((label, i) => ({ href: `#s${i + 1}`, label })),
+  ecosystem: markCurrent("SubZeroDev.com"),
+  labels: { ecosystem: ecosystemLabel },
+  theme: darkTheme,
 };

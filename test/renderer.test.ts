@@ -5,11 +5,14 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { classPrefix, defaultTheme, defineTheme, mastheadCss, pageHeadingClass, renderMasthead } from "../src/index.js";
 import type { Theme } from "../src/index.js";
-import { classesOf, elements, fixtures, parseCss, render, slotFree } from "./helpers.js";
+import { darkTheme, lightTheme } from "../src/presets/subzerodev.js";
+import { apexWithPreset, classesOf, elements, fixtures, parseCss, render, slotFree } from "./helpers.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const entries = Object.entries(fixtures);
-const slotFreeEntries = entries.map(([n, i]) => [n, slotFree(i)] as const);
+// Core-only fixtures, plus the apex fixture with the preset (S7.1); S4.8 uses `entries` alone.
+const withPreset = [...entries, ["apexWithPreset", apexWithPreset] as const];
+const slotFreeEntries = withPreset.map(([n, i]) => [n, slotFree(i)] as const);
 
 const full = {
   brand: { text: "B", href: "/" },
@@ -98,15 +101,15 @@ describe("S4.4 no fetch or execute in markup (M5)", () => {
 });
 
 const forbiddenCss = /@import|@font-face|url\(|image-set\(|src\(|<\/style/i;
-const themes: [string, Theme][] = [["defaultTheme", defaultTheme]];
+const themes: [string, Theme][] = [["defaultTheme", defaultTheme], ["darkTheme", darkTheme], ["lightTheme", lightTheme]];
 
 describe("S4.5 no fetch in stylesheet (M6b)", () => {
   it.each(themes)("renderMasthead and mastheadCss for %s", (_name, theme) => {
     for (const [, input] of slotFreeEntries) expect(render({ ...input, theme }).css).not.toMatch(forbiddenCss);
     expect(mastheadCss(theme)).not.toMatch(forbiddenCss);
   });
-  it("the built masthead.css", () => {
-    expect(readFileSync(path.join(root, "dist", "masthead.css"), "utf8")).not.toMatch(forbiddenCss);
+  it.each(["masthead.css", "presets/subzerodev.css"])("the built %s", (file) => {
+    expect(readFileSync(path.join(root, "dist", file), "utf8")).not.toMatch(forbiddenCss);
   });
 });
 
@@ -130,7 +133,7 @@ describe("S4.6 prefix (M7)", () => {
     return out;
   };
   it("pageHeadingClass has the prefix", () => expect(pageHeadingClass.startsWith(classPrefix)).toBe(true));
-  it.each(entries)("%s", (_n, input) => {
+  it.each(withPreset)("%s", (_n, input) => {
     const { html, css } = render(input);
     const used = new Set(classesOf(html));
     for (const c of used) expect(c.startsWith(classPrefix)).toBe(true);
@@ -167,7 +170,7 @@ describe("S4.7 motion (M8)", () => {
     walk(parseCss(css), false);
     return found;
   };
-  it.each(entries)("%s", (_n, input) => expect(outsideQuery(render(input).css)).toEqual([]));
+  it.each(withPreset)("%s", (_n, input) => expect(outsideQuery(render(input).css)).toEqual([]));
   it("mastheadCss, and the detector sees a violation", () => {
     expect(outsideQuery(mastheadCss())).toEqual([]);
     expect(outsideQuery(".a{transition:color 1s}")).toEqual(["transition"]);

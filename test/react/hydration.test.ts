@@ -5,6 +5,7 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Masthead } from "../../src/react/index.js";
+import { markCurrent } from "../helpers.js";
 
 // `React.act` arrived in 18.3 and 19; 18.2 has it in react-dom/test-utils.
 const act: (fn: () => unknown) => Promise<void> =
@@ -19,7 +20,7 @@ function Toggle({ id }: { id: string }) {
 const tree = () =>
   createElement(Masthead, {
     brand: { text: "Journal", href: "/" },
-    ecosystem: [{ href: "https://x.example/", label: "X", current: true }],
+    ecosystem: markCurrent("Journal"), // S7.2: the Journal fixture
     aside: createElement(Toggle, { id: "reading-controls" }),
     nav: createElement(Toggle, { id: "navbar-toggle" }),
   });

@@ -1,5 +1,6 @@
 // S6.4: theme precedence in a Docusaurus production build, read by Playwright from computed styles.
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import type { Server } from "node:http";
@@ -7,10 +8,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import type { Browser } from "playwright";
+import type { Browser, Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { darkTheme, lightTheme } from "../../src/presets/subzerodev.js";
 import { defaultTheme } from "../../src/index.js";
+import { auditMasthead } from "../../src/audit.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const win = process.platform === "win32";
@@ -49,10 +51,12 @@ beforeAll(async () => {
   const template = readFileSync(path.join(site, "page.template.js"), "utf8");
   for (const [name, imports] of Object.entries(builds)) {
     writeFileSync(path.join(site, "src", "pages", "index.js"), template.replace("// __IMPORTS__", imports), { flag: "w" });
+    // S8.8: a second page, with one masthead and one h1, for the audit.
+    writeFileSync(path.join(site, "src", "pages", "audit.js"), `${imports}\n${readFileSync(path.join(site, "audit.page.js"), "utf8")}`);
     const out = `build-${name.replace(/\W+/g, "-")}`;
-    execFileSync(process.execPath, [path.join(site, "node_modules", "@docusaurus", "core", "bin", "docusaurus.mjs"), "build", "--out-dir", out], {
+    // Asynchronous, so the worker keeps answering Vitest's heartbeat during a minute of builds.
+    await promisify(execFile)(process.execPath, [path.join(site, "node_modules", "@docusaurus", "core", "bin", "docusaurus.mjs"), "build", "--out-dir", out], {
       cwd: site,
-      stdio: "pipe",
       maxBuffer: 1 << 28,
     });
     outDirs[name] = path.join(site, out);
@@ -127,6 +131,25 @@ describe("S6.4 precedence in a Docusaurus production build (M9)", () => {
       const r = await read("core only", mode);
       expect(r.plain).toEqual({ variable: rgb(defaultTheme.tokens.colorLink), color: rgb(defaultTheme.tokens.colorLink) });
       expect(r.element.color).toBe("rgb(1, 2, 3)");
+    }
+  });
+});
+
+describe("S8.8 the audit passes on a Docusaurus production build", () => {
+  // The preset's themes are chosen by `data-theme`, as in the Journal and the Portfolio.
+  const themes = (["dark", "light"] as const).map((mode) => ({
+    name: mode,
+    apply: (page: Page) => page.evaluate((m) => document.documentElement.setAttribute("data-theme", m), mode).then(() => undefined),
+  }));
+
+  it.each(["core, then preset", "preset, then core"] as const)("with %s", async (build) => {
+    const page = await browser.newPage();
+    try {
+      await page.goto(`http://127.0.0.1:${ports[build]}/audit/`);
+      const result = await auditMasthead(page, { themes });
+      expect(result).toMatchObject({ ok: true, value: { h1Count: 1, themes: ["dark", "light"] } });
+    } finally {
+      await page.close();
     }
   });
 });

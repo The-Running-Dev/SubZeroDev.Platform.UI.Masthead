@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.4] - 2026-12-21
+
+New export path `subzerodev-platform-ui-masthead/audit`: `auditMasthead(page, options?)` audits a built page in Playwright and returns every failure (contrast through axe-core's `color-contrast` once per theme, reduced motion, keyboard order and focus outlines at 360 and 1280 px, and headings). It never throws on a failed check. `axe-core` and `playwright` are optional peer dependencies, loaded only by this export; the core, the preset and the React wrapper do not import them. Contract `M18`, slice `S8`; limits are in the README. Nothing else changes. The brand stays a link, so a page supplies its own `h1`.
+
 ## [0.0.3] - 2026-12-21
 
 New theme token `spaceInlineInset`: the masthead's left and right padding. `spaceGutter` now sets only the top and bottom padding. Defaults are unchanged (`1rem` in the default theme, `1.618rem` in both SubZeroDev preset themes), so rendered output is identical until a host overrides the token. A host that already pads its content column sets `spaceInlineInset: "0"` in its theme to align the masthead with that content, with no `extraCss`.

@@ -1,6 +1,6 @@
 {
   "name": "subzerodev-platform-ui-masthead",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "A general-purpose masthead (site header) with injectable content and styles.",
   "license": "MIT",
   "type": "module",
@@ -33,18 +33,30 @@
       "types": "./dist/presets/subzerodev.d.ts",
       "default": "./dist/presets/subzerodev.js"
     },
+    "./audit": {
+      "types": "./dist/audit.d.ts",
+      "default": "./dist/audit.js"
+    },
     "./masthead.css": "./dist/masthead.css",
     "./presets/subzerodev.css": "./dist/presets/subzerodev.css"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
-    "react-dom": "^18.2.0 || ^19.0.0"
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "axe-core": ">=4.8.0",
+    "playwright": ">=1.40.0"
   },
   "peerDependenciesMeta": {
     "react": {
       "optional": true
     },
     "react-dom": {
+      "optional": true
+    },
+    "axe-core": {
+      "optional": true
+    },
+    "playwright": {
       "optional": true
     }
   },
@@ -61,6 +73,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "axe-core": "4.14.1",
     "css-tree": "^3.2.1",
     "jsdom": "^31.3.0",
     "parse5": "^8.1.1",

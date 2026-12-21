@@ -16,7 +16,7 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
 
 ## S1 — Scaffold, build and CI
 
-- S1.1 `package.json` declares the three export paths and two `.css` assets in the contract's *Package
+- S1.1 `package.json` declares the four export paths and two `.css` assets in the contract's *Package
   surface*, and nothing else is importable: importing any other subpath fails.
 - S1.2 `dependencies` is empty. `react` and `react-dom` are in `peerDependencies` at `^18.2.0 || ^19.0.0`
   with `peerDependenciesMeta.<name>.optional: true`.
@@ -145,6 +145,37 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
   - a consumer rule `.mh-masthead { --mh-color-link: rgb(1, 2, 3) }` in the site's `customCss`, in both
     modes: `rgb(1, 2, 3)`.
 
+## S8 — Rendered-page audit (`…/audit`, `M18`)
+
+Each check has a fixture that passes and one that fails it; the failing one's `errors` must name the
+check by `code` and carry the theme or width in `path`. Each negative test must fail when its check in
+`src/audit.ts` is disabled (revert-and-fail), and the pull request records that run.
+
+- S8.1 **Surface.** `package.json` exports `./audit`; `axe-core` and `playwright` are optional peers
+  (`peerDependenciesMeta.<name>.optional: true`), `dependencies` is empty; no module reachable from the
+  core, the preset or the React entry imports `…/audit`, `axe-core` or `playwright` (extends S1.4).
+- S8.2 **Contrast.** A page with the default theme, and one with the SubZeroDev preset in both `dark` and
+  `light` (themes passed as `prefers-color-scheme` values and as `apply` callbacks), returns `ok: true`. A
+  page whose theme sets `colorLink` to a colour under 4.5:1 against its background returns a `contrast`
+  error naming that theme. Elements over an image are counted in `contrastIncomplete`, not failed.
+- S8.3 **Reduced motion.** A fixture with `transition: transform .2s` on `.mh-link` returns a `motion`
+  error, and so do `animation` of `top` and `transition: all`; a fixture whose `transform` transition
+  sits only under `@media (prefers-reduced-motion: no-preference)` passes and reports
+  `motionControlSawAnimation: true`; the package's own CSS passes.
+- S8.4 **Keyboard order.** A fixture that reorders the links with CSS `order` returns
+  `keyboard-visual-order` at the width where it applies; one that uses `tabindex` greater than zero returns
+  `keyboard-order`; a link hidden by `display: none` is not required to take focus; the preset passes at
+  360 and 1280.
+- S8.5 **Focus outline.** A fixture with `a:focus-visible{outline:none}` returns `focus-outline` naming
+  the link; one whose outline colour equals its background does too.
+- S8.6 **Headings.** A fixture with an `h2` (and one with `role="heading"`) inside the masthead returns
+  `heading-in-masthead`; a page with zero or two `h1` returns `h1-count`, and with
+  `requireSingleH1: false` returns `ok: true`; the report holds the `h1` count.
+- S8.7 **Never throws (`M18`).** A page with no masthead, and a closed page, each return one `setup`
+  error and do not throw; the viewport is unchanged afterwards; a run that found two kinds of failure
+  returns both.
+- S8.8 **The Docusaurus fixture.** The page built in S6.4 (core then preset) passes in both preset modes.
+
 ## S7 — Consumer fixtures and adoption checks
 
 The package's own tests render these fixtures; the adoption slices in each consumer repository must
@@ -196,6 +227,7 @@ pass the checks listed for them.
 | M15 | S3.1–S3.5 |
 | M16 | S5.1, S5.2 |
 | M17 | S6.1 |
+| M18 | S8.1–S8.8 |
 | Token blocklist, P1 | S2.1–S2.5, S2.14 |
 | Serialization unchanged | S2.4 |
 | Error semantics | S2.10–S2.13, S5.3 |

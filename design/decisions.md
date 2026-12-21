@@ -18,3 +18,12 @@ dependencies*). None is a runtime dependency.
   publishes and releases), and `claude-review.yml` calls `The-Running-Dev/.github`'s shared review.
   Rejected: a workflow of our own in this repository (it would drift from the other SubZeroDev
   repositories); `node-ci.yml` alone (no pack, publish or release path).
+
+## S2
+
+- **`css-tree` (and `@types/css-tree`) as the CSS parser in S2.5's containment test.** It follows the
+  CSS Syntax tokenizer, which is the behaviour the test must model: a custom-property value's `(`
+  swallows later `;`, an unclosed string or comment runs to the end. Rejected: `postcss` (a lenient
+  parser that throws on some of these and silently accepts others, so "parses identically" would be
+  tested against postcss's own rules, not the specification's); a hand-written tokenizer in the test
+  (it would share the author's misreadings with the code under test).

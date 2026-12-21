@@ -6,5 +6,6 @@ A general-purpose masthead (site header) package with injectable content and sty
 
 - [`design/00-brief.md`](design/00-brief.md): problem, non-goals, definition of done
 - [`design/20-contract.md`](design/20-contract.md): invariants, error semantics, public surface
+- [`design/30-slices.md`](design/30-slices.md): implementation slices and their acceptance criteria
 
 License: MIT.

@@ -1,9 +1,13 @@
 # Plan: a general-purpose masthead package
 
-Status: approved by Ben 2026-12-20. Next: package brief and contract in a fresh opus/high session; .com amendment in another. No repository created, no code written, nothing published.
+Status: approved by Ben 2026-12-20. Brief and contract written (PR #1); red-team amendments, slices
+and two proposals (`P1`, `P2` in `design/20-contract.md`), both adopted by Ben 2026-12-21. The .com amendment
+landed in SubZeroDev.com PR #150 (merge `bffcd53`). Repository created; no package code written,
+nothing published.
 Basis: SubZeroDev.com `design/` at 489e9a6 (PRs 148 and 149 merged), the Journal's swizzled
 navbar (`docs/src/theme/Navbar/`, `docs/src/css/custom.css`, `docusaurus.config.ts`), and
-`portfolio-split-and-unified-masthead.md`. Portfolio's navbar was not re-read for this plan.
+`portfolio-split-and-unified-masthead.md`. Portfolio's navbar was not re-read for this plan; it was
+read for the 2026-12-21 amendment (`AbsoluteZeroDev/SubZeroDev.Portfolio` at `9e2df72`).
 
 ## What changed
 
@@ -59,7 +63,8 @@ consumer's to escape and gate, the same footing as `extraCss`.
 **Style injection (D2, decided 2026-12-20): typed theme tokens plus raw extra CSS.** Tokens
 (colours, font stacks, type scale, spacing) are emitted as CSS custom properties under the package
 prefix, with defaults, and validated: a value containing `url(`, `@import`, `;`, `{`, `}` or
-`</style` is rejected. A consumer can also set those properties in its own stylesheet, which is how
+`</style` is rejected. (2026-12-21: a syntax check on top, `P1`, adopted by Ben, keeps each
+value inside its own declaration; the blocklist is unchanged.) A consumer can also set those properties in its own stylesheet, which is how
 the Journal maps light and dark modes. On top of that, an optional `extraCss` string is appended to
 the returned CSS verbatim. The package does not validate `extraCss`: its guarantees (nothing loads,
 one class prefix, every selector has a user) cover the package's own output and the tokens only, and
@@ -70,7 +75,13 @@ whatever a site puts in `extraCss` is that site's to gate. For .com that is alre
 e.g. `mh-`); `pageHeadingClass` export; React wrapper on a separate export path so .com gets no
 React; semver, with any change to the guarantees a major version; exact pins in consumers.
 
-## Conflicts with .com's merged docs (flagged, not fixed)
+## Conflicts with .com's merged docs (resolved by SubZeroDev.com PR #150)
+
+**Resolved 2026-12-20** by SubZeroDev.com PR #150 (merge `bffcd53`), which amended the brief, design,
+contract (`U12`, `X2`, `X12`, `X13`, `C17`, `C19`, `V4`) and `S23`. Kept below as the record of what it
+resolved. What remains after the 2026-12-21 package amendment is in `design/20-contract.md` §
+*SubZeroDev.com follow-ups*: the `U12` scaffold's error-code union (`text-empty`, from `P2`) and its `Theme`
+shape, both made in SubZeroDev.com PR #151.
 
 1. **Brief, non-goal exception** says the package "owns the masthead's markup, its styles and the
    ecosystem link row". Under the amendment, styles are package defaults plus injected tokens, and
@@ -92,13 +103,13 @@ React; semver, with any change to the guarantees a major version; exact pins in 
    the preset exports the list, which D1 chose. Only the import path changes (the preset's export,
    not the core's), and the brief's cross-repo content exception still holds.
 
-All five are .com `/contract` and `/design` work (opus/high, fresh session), and must land before
-S23. `design/FROZEN.md` does not exist, so they are not blocked by a freeze.
+All five were .com `/contract` and `/design` work and had to land before S23; they have.
 
 ## Phases
 
 - **M0. Package brief and design** in the new repo (opus/high): brief, contract with the
-  guarantees above, slices. D1 to D4 are answered.
+  guarantees above, slices. D1 to D4 are answered. Red-team amendments and `design/30-slices.md`
+  written 2026-12-21; `P1` and `P2` adopted.
 - **M1. Create repo, scaffold, CI, release workflow** (sonnet/medium). Needs your go-ahead: it
   creates a public repository and an npm package name.
 - **M2. Core renderer + tests** (escaping, purity, prefix, token validation, forbidden-content
@@ -106,7 +117,8 @@ S23. `design/FROZEN.md` does not exist, so they are not blocked by a freeze.
 - **M3. React wrapper** on its own export path.
 - **M4. SubZeroDev preset** (per D1).
 - **M5. First release** (tag, npm publish). Needs your go-ahead: publishing is outward-facing.
-- **.com:** contract/design amendment (above), then S23 against the published release.
+- **.com:** contract/design amendment done (PR #150); the two follow-ups in PR #151, then S23
+  against the published release.
 - **Journal, Portfolio:** adopt via the React wrapper (their own slices).
 
 ## Decisions (2026-12-20)
@@ -123,4 +135,5 @@ S23. `design/FROZEN.md` does not exist, so they are not blocked by a freeze.
   Journal's light/dark modes and React controls need anyway, so most of the cost is paid regardless.
 - Token injection widens what .com must gate. The package validates values, but .com's own
   `P1`–`P5` checks still run over what it inlines; `P2`–`P4` have no gate yet (U9).
-- Not verified: Portfolio's current navbar; any live rendering.
+- Not verified: any live rendering. The Journal's React (19.1.1) is inferred from its image digest's
+  tag and the template's frozen lockfile, not read from the image's layers (contract `R2`).

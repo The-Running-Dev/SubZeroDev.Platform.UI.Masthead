@@ -13,6 +13,8 @@ dependencies*). None is a runtime dependency.
   the runner the later DOM and React tests need. Rejected: `node:test` (no TypeScript without a loader,
   weaker DOM and snapshot tooling); Jest (ESM and TypeScript need transforms).
 - **`@types/node`** for the build script and the packed-tarball tests. No alternative; types only.
-- **CI on GitHub Actions**, Node 22 (the contract's floor, which bundles npm 10 as S1.3 requires).
-  Rejected: a second Node version in the matrix, since the package supports Node 22 or later and ships
-  no native code.
+- **CI and release through the shared libraries, not a custom workflow.** `package.yml` calls
+  `GitHub-ActionTemplates/npm-package.yml@v2` (type-check and test on every pull request; a `v*` tag
+  publishes and releases), and `claude-review.yml` calls `The-Running-Dev/.github`'s shared review.
+  Rejected: a workflow of our own in this repository (it would drift from the other SubZeroDev
+  repositories); `node-ci.yml` alone (no pack, publish or release path).

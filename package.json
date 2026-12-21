@@ -1,6 +1,6 @@
 {
   "name": "subzerodev-platform-ui-masthead",
-  "version": "1.0.0",
+  "version": "0.0.2",
   "description": "A general-purpose masthead (site header) with injectable content and styles.",
   "license": "MIT",
   "type": "module",

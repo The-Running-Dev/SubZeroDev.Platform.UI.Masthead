@@ -1,0 +1,86 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`S2.4 serialization unchanged > emits --mh-<kebab>: <value>; byte-identical to each token > default-theme-block 1`] = `":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #55555c;--mh-color-rule: #d4d4d8;--mh-color-link: #0b57d0;--mh-color-focus: #0b57d0;--mh-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: 1.75rem;--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}"`;
+
+exports[`S4.3 determinism (M1) and snapshots > apex matches its committed snapshot > css 1`] = `
+":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #55555c;--mh-color-rule: #d4d4d8;--mh-color-link: #0b57d0;--mh-color-focus: #0b57d0;--mh-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: 1.75rem;--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body);padding:var(--mh-space-gutter)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{display:flex;flex-direction:column}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;text-decoration:none}
+.mh-meta{margin:0;color:var(--mh-color-text-muted);font-family:var(--mh-font-mono);font-size:var(--mh-size-small)}
+.mh-slogan{margin:0;color:var(--mh-color-text-muted);font-size:var(--mh-size-slogan)}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-ecosystem{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap);font-size:var(--mh-size-small)}
+.mh-local{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap);margin-top:var(--mh-space-gap)}
+.mh-link{color:var(--mh-color-link);text-decoration:underline}
+.mh-link:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-link[aria-current='page']{font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion: no-preference){.mh-link{transition:color .15s ease}}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{color:var(--mh-color-text);font-size:var(--mh-size-page-heading)}"
+`;
+
+exports[`S4.3 determinism (M1) and snapshots > apex matches its committed snapshot > html 1`] = `"<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="./">Apex</a><p class="mh-meta">Since 2014</p><p class="mh-slogan">Primary slogan</p></div><div class="mh-aside"><nav class="mh-ecosystem" aria-label="Related sites"><a class="mh-link" href="https://example.org/" aria-current="page">Example</a><a class="mh-link" href="https://blog.example.org/">Blog</a><a class="mh-link" href="https://portfolio.example.org/">Portfolio</a></nav></div></div><nav class="mh-local" aria-label="Site navigation"><a class="mh-link" href="#one">One</a><a class="mh-link" href="#two">Two</a><a class="mh-link" href="#three">Three</a><a class="mh-link" href="#four">Four</a></nav><hr class="mh-rule"></header>"`;
+
+exports[`S4.3 determinism (M1) and snapshots > asideOnly matches its committed snapshot > css 1`] = `
+":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #55555c;--mh-color-rule: #d4d4d8;--mh-color-link: #0b57d0;--mh-color-focus: #0b57d0;--mh-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: 1.75rem;--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body);padding:var(--mh-space-gutter)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{display:flex;flex-direction:column}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;text-decoration:none}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-aside-slot{display:flex;align-items:center;gap:var(--mh-space-gap)}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{color:var(--mh-color-text);font-size:var(--mh-size-page-heading)}"
+`;
+
+exports[`S4.3 determinism (M1) and snapshots > asideOnly matches its committed snapshot > html 1`] = `"<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="/">Brand</a></div><div class="mh-aside"><div class="mh-aside-slot"><i>x</i></div></div></div><hr class="mh-rule"></header>"`;
+
+exports[`S4.3 determinism (M1) and snapshots > full matches its committed snapshot > css 1`] = `
+":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #55555c;--mh-color-rule: #d4d4d8;--mh-color-link: #0b57d0;--mh-color-focus: #0b57d0;--mh-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: 1.75rem;--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body);padding:var(--mh-space-gutter)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{display:flex;flex-direction:column}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;text-decoration:none}
+.mh-meta{margin:0;color:var(--mh-color-text-muted);font-family:var(--mh-font-mono);font-size:var(--mh-size-small)}
+.mh-slogan{margin:0;color:var(--mh-color-text-muted);font-size:var(--mh-size-slogan)}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-ecosystem{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap);font-size:var(--mh-size-small)}
+.mh-local{display:flex;flex-wrap:wrap;gap:var(--mh-space-gap);margin-top:var(--mh-space-gap)}
+.mh-link{color:var(--mh-color-link);text-decoration:underline}
+.mh-link:focus-visible{outline:2px solid var(--mh-color-focus);outline-offset:2px}
+.mh-link[aria-current='page']{font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion: no-preference){.mh-link{transition:color .15s ease}}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{color:var(--mh-color-text);font-size:var(--mh-size-page-heading)}"
+`;
+
+exports[`S4.3 determinism (M1) and snapshots > full matches its committed snapshot > html 1`] = `"<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="./">Brand</a><p class="mh-meta">Est. 2020</p><p class="mh-slogan">A slogan</p></div><div class="mh-aside"><nav class="mh-ecosystem" aria-label="Our sites"><a class="mh-link" href="https://example.org/" aria-current="page">Example</a><a class="mh-link" href="https://blog.example.org/">Blog</a><a class="mh-link" href="https://portfolio.example.org/">Portfolio</a></nav></div></div><nav class="mh-local" aria-label="Sections"><a class="mh-link" href="#about" aria-current="page">About</a><a class="mh-link" href="#work">Work</a></nav><hr class="mh-rule"></header>"`;
+
+exports[`S4.3 determinism (M1) and snapshots > minimal matches its committed snapshot > css 1`] = `
+":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #55555c;--mh-color-rule: #d4d4d8;--mh-color-link: #0b57d0;--mh-color-focus: #0b57d0;--mh-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: 1.75rem;--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body);padding:var(--mh-space-gutter)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{display:flex;flex-direction:column}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;text-decoration:none}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{color:var(--mh-color-text);font-size:var(--mh-size-page-heading)}"
+`;
+
+exports[`S4.3 determinism (M1) and snapshots > minimal matches its committed snapshot > html 1`] = `"<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="/">Brand</a></div></div><hr class="mh-rule"></header>"`;
+
+exports[`S4.3 determinism (M1) and snapshots > withSlots matches its committed snapshot > css 1`] = `
+":where(:root){--mh-color-background: #ffffff;--mh-color-text: #111113;--mh-color-text-muted: #55555c;--mh-color-rule: #d4d4d8;--mh-color-link: #0b57d0;--mh-color-focus: #0b57d0;--mh-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;--mh-font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;--mh-size-brand: clamp(1.6rem, 2.5vw, 2rem);--mh-size-slogan: 1rem;--mh-size-small: 0.875rem;--mh-size-page-heading: 1.75rem;--mh-space-gutter: 1rem;--mh-space-gap: 0.75rem;}
+.mh-masthead{background:var(--mh-color-background);color:var(--mh-color-text);font-family:var(--mh-font-body);padding:var(--mh-space-gutter)}
+.mh-identity-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:var(--mh-space-gap)}
+.mh-identity{display:flex;flex-direction:column}
+.mh-brand{color:var(--mh-color-text);font-size:var(--mh-size-brand);font-weight:700;text-decoration:none}
+.mh-aside{display:flex;flex-direction:column;align-items:flex-end;gap:var(--mh-space-gap)}
+.mh-aside-slot{display:flex;align-items:center;gap:var(--mh-space-gap)}
+.mh-nav-slot{margin-top:var(--mh-space-gap)}
+.mh-rule{margin:var(--mh-space-gap) 0 0;border:0;border-top:1px solid var(--mh-color-rule)}
+.mh-page-heading{color:var(--mh-color-text);font-size:var(--mh-size-page-heading)}"
+`;
+
+exports[`S4.3 determinism (M1) and snapshots > withSlots matches its committed snapshot > html 1`] = `"<header class="mh-masthead"><div class="mh-identity-row"><div class="mh-identity"><a class="mh-brand" href="/">Brand</a></div><div class="mh-aside"><div class="mh-aside-slot"><button>Controls</button></div></div></div><div class="mh-nav-slot"><nav>Slotted</nav></div><hr class="mh-rule"></header>"`;

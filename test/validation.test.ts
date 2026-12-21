@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { defaultTheme, defineTheme, validateMasthead } from "../src/index.js";
 import type { MastheadContent } from "../src/index.js";
 import { kebab, tokenNames, tokenValueProblem } from "../src/theme.js";
+import { admittedHrefs, rejectedHrefs } from "./corpus.js";
 
 const require = createRequire(import.meta.url);
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -98,27 +99,18 @@ describe("S2.5 containment property (M6a)", () => {
 });
 
 describe("S2.6 hrefs admitted", () => {
-  const ok = [
-    "https://a.example/", "HTTPS://a.example/x?y#z", "http://a.example", "mailto:a@example.com", "MAILTO:a@example.com",
-    "/", "/x/y", "./", "./x", "../x", ".", "..", "?q=1", "#section",
-  ];
   const content = (href: string): MastheadContent[] => [
     { brand: { text: "B", href } },
     { brand: { text: "B", href: "/" }, localNav: [{ href, label: "L" }] },
     { brand: { text: "B", href: "/" }, ecosystem: [{ href, label: "L" }] },
   ];
-  it.each(ok)("admits %j everywhere", (href) => {
+  it.each(admittedHrefs)("admits %j everywhere", (href) => {
     for (const c of content(href)) expect(validateMasthead(c, false)).toEqual([]);
   });
 });
 
 describe("S2.7 hrefs rejected", () => {
-  const bad = [
-    "", " /x", "/x ", "\t/x", "/x\n", "java\tscript:alert(1)", "/\\host", "\\\\host", "//host", "///host",
-    "https:host", "https:/host", "javascript:alert(1)", "JavaScript:x", "data:text/html,x", "blob:x",
-    "ftp://a.example", "about/", "x:y", "https://", "/x\u0000", "/x\u007f",
-  ];
-  it.each(bad)("rejects %j as href-scheme at the right path", (href) => {
+  it.each(rejectedHrefs)("rejects %j as href-scheme at the right path", (href) => {
     const brand = validateMasthead({ brand: { text: "B", href } }, false);
     expect(brand).toHaveLength(1);
     expect(brand[0]).toMatchObject({ code: "href-scheme", path: "brand.href" });
@@ -194,7 +186,7 @@ describe("S2.13 collected in input order", () => {
       ["current-not-unique", "localNav"],
       ["nav-conflict", "localNav"],
     ]);
-    // token-invalid joins them in renderMasthead, which prepends the theme's errors (S4).
+    // renderMasthead appends token-invalid, after the content errors (S2.14 test).
     expect(new Set([...errs.map((e) => e.code), "token-invalid"]).size).toBe(5);
   });
 });

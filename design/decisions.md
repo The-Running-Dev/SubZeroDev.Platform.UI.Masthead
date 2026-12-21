@@ -35,3 +35,19 @@ dependencies*). None is a runtime dependency.
   Rejected: `jsdom` (a whole browser emulation, heavy, and S5.4 needs a real browser anyway);
   `linkedom` (a looser parser than the one browsers use); regular expressions over the output (they
   would test the renderer against the author's own assumptions about its markup).
+
+## S5
+
+- **`react`, `react-dom` 19.2.0, `@types/react`, `@types/react-dom` as development dependencies**, so the
+  wrapper is type-checked and the direct tests run in the repository. The other pairs (18.2.0, 19.1.1,
+  19.2.0) are installed next to the packed tarball in scratch projects, so the matrix tests the published
+  artifact rather than the source. Rejected: npm aliases for each version inside the repository (the
+  wrapper imports `react` by name, so an alias would test a different import graph); a CI matrix of
+  jobs (the shared workflow is not this repository's to change, and a local matrix runs everywhere).
+- **`esbuild` to bundle the S5.4 hydration fixture for the browser.** Rejected: loading React from a CDN
+  (a test that needs the network is not a test); a Docusaurus build (S6.4 already does that, S5.4 only
+  needs hydration).
+- **Playwright is not added as a dependency.** The S5.4 test uses the Chromium the machine already has
+  and skips itself, visibly, where there is none; it ran in the session that wrote it and does not run in
+  the shared GitHub workflow. Rejected: a `playwright` dev dependency, because a browser download in
+  every CI run is a cost the shared workflow does not carry. Revisit when S6.4 needs it anyway.

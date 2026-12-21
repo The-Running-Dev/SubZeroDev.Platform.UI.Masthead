@@ -36,7 +36,8 @@ const htmlHtml = (content: MastheadContent) => {
 };
 const pairs = (errors: readonly MastheadError[]) => errors.map((e) => `${e.code}@${e.path}`).sort();
 
-it(`runs against React ${process.env["REACT_MATRIX"] ?? "root"}`, () => {
+// S5.5: scripts/test.mjs runs this directory against React 18.2.0, 19.1.1 and the root 19.2.0.
+it(`S5.5 runs against React ${process.env["REACT_MATRIX"] ?? "root"}`, () => {
   console.log(`react ${version}`);
   if (process.env["REACT_MATRIX"]) expect(version).toBe(process.env["REACT_MATRIX"]);
 });

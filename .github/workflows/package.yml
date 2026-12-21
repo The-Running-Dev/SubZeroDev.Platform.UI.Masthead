@@ -20,4 +20,4 @@ jobs:
     uses: The-Running-Dev/GitHub-ActionTemplates/.github/workflows/npm-package.yml@v2
     with:
       access: public
-      scripts: typecheck test
+      scripts: typecheck test test:browser

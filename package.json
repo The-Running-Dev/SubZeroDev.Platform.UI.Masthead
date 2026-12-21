@@ -52,7 +52,8 @@
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
     "test": "npm run build && node scripts/test.mjs",
-    "ci": "npm run typecheck && npm test"
+    "ci": "npm run typecheck && npm test",
+    "test:browser": "node scripts/test-browser.mjs"
   },
   "devDependencies": {
     "@types/css-tree": "^3.2.0",
@@ -63,6 +64,7 @@
     "css-tree": "^3.2.1",
     "jsdom": "^31.3.0",
     "parse5": "^8.1.1",
+    "playwright": "1.63.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "typescript": "^5.9.0",

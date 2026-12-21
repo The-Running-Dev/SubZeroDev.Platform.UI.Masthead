@@ -54,7 +54,7 @@ describe("packed tarball", () => {
   it("S1.1 resolves every declared path", () => {
     run(`
       await import("${NAME}");
-      await import("${NAME}/react");
+      import.meta.resolve("${NAME}/react"); // importing it needs react, which this project rightly lacks (S1.3)
       await import("${NAME}/presets/subzerodev");
       import.meta.resolve("${NAME}/masthead.css");
       import.meta.resolve("${NAME}/presets/subzerodev.css");

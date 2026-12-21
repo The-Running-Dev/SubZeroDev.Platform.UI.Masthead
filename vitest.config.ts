@@ -17,5 +17,9 @@ export default defineConfig({
         ]
       : [],
   },
-  test: { include: ["test/**/*.test.{ts,tsx}"] },
+  // test/browser builds a Docusaurus site three times; `npm run test:browser` sets MH_BROWSER.
+  test: {
+    include: ["test/**/*.test.{ts,tsx}"],
+    exclude: process.env["MH_BROWSER"] ? [] : ["test/browser/**", "node_modules/**"],
+  },
 });

@@ -1,0 +1,8 @@
+/* The consumer's overrides (layer 3 of the theme precedence). They match the masthead or an ancestor
+   below `html`, so they win over the core's and the preset's declarations in any stylesheet order. */
+.consumer-element .mh-masthead {
+  --mh-color-link: rgb(1, 2, 3);
+}
+.consumer-ancestor {
+  --mh-color-link: rgb(4, 5, 6);
+}

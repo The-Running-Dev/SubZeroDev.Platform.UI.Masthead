@@ -50,3 +50,20 @@ Both are development dependencies. Neither is imported by `src/`.
   browser engine, but it runs real `hydrateRoot`, real event dispatch and React's own hydration warnings,
   and needs no browser download in CI. Rejected for now: Playwright (adds a browser install to the shared
   CI workflow). S6.4 needs a real browser and will bring Playwright; S5.4 can move onto it then.
+
+## S6.4 (precedence in a Docusaurus build)
+
+- **Docusaurus (`@docusaurus/core` and `preset-classic` 3.10.2), in `fixtures/docusaurus`, not in the root
+  `package.json`.** The fixture is installed into a temporary copy by the test, together with the packed
+  tarball, so it exercises what would be published and adds nothing to the package's own install. Rejected:
+  a hand-made bundler setup (it would not show Docusaurus's own CSS ordering, which is what `M9` is about);
+  Docusaurus as a root dev dependency (hundreds of packages in every `npm ci`).
+- **Playwright (`playwright`, exact `1.63.0`) with Chromium.** A real browser is the only thing that
+  computes custom-property inheritance and specificity as a user's browser does. Rejected: jsdom
+  (does not resolve `var()` or cascade layers reliably); reading the built CSS and reasoning about it (that
+  is the claim under test). `npm run test:browser` installs Chromium and runs the test; the package workflow
+  runs it as a script after `test`. It is not part of `npm test`, so a local run needs no browser.
+- **Three builds, not two.** Docusaurus merges every imported stylesheet into one global file, so "preset
+  not loaded" needs a build of its own: core then preset, preset then core, and core only. The consumer
+  overrides are one selector on the masthead (`.consumer-element .mh-masthead`) and one on an ancestor
+  below `html`, both allowed by *Theme precedence*, so a single page proves layer 3 in every build.

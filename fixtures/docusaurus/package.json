@@ -1,0 +1,12 @@
+{
+  "name": "masthead-docusaurus-fixture",
+  "private": true,
+  "description": "S6.4: a minimal Docusaurus site that loads the masthead stylesheets. The test copies it, installs the packed package and builds it.",
+  "scripts": { "build": "docusaurus build" },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}

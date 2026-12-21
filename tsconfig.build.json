@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "compilerOptions": { "rootDir": "src", "types": [], "lib": ["ES2022"], "noEmit": false },
+  "compilerOptions": { "rootDir": "src", "types": [], "lib": ["ES2022", "DOM"], "noEmit": false },
   "include": ["src"]
 }

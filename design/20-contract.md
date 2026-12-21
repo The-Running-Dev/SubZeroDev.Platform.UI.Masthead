@@ -51,87 +51,10 @@ Three export paths and two static assets. Nothing else in the package is importa
 
 ## Types
 
-```ts
-// ── Content ──────────────────────────────────────────────────────────────
-
-/** A link in either row. `current` marks the page being rendered. */
-export type MastheadLink = {
-  readonly href: string;
-  readonly label: string;
-  readonly current?: boolean;
-};
-
-export type MastheadContent = {
-  readonly brand: { readonly text: string; readonly href: string };
-  readonly meta?: string;
-  readonly slogan?: string;
-  readonly localNav?: readonly MastheadLink[];
-  readonly ecosystem?: readonly MastheadLink[];
-  readonly labels?: {
-    readonly localNav?: string;   // default "Site navigation"
-    readonly ecosystem?: string;  // default "Related sites"
-  };
-};
-
-// ── Style ────────────────────────────────────────────────────────────────
-
-/** Every token is optional; an omitted token takes the default theme's value. */
-export type ThemeTokens = {
-  readonly colorBackground?: string;
-  readonly colorText?: string;
-  readonly colorTextMuted?: string;
-  readonly colorRule?: string;
-  readonly colorLink?: string;
-  readonly colorFocus?: string;
-  readonly fontBody?: string;
-  readonly fontMono?: string;
-  readonly sizeBrand?: string;
-  readonly sizeSlogan?: string;
-  readonly sizeSmall?: string;
-  readonly sizePageHeading?: string;
-  readonly spaceGutter?: string;
-  readonly spaceGap?: string;
-};
-
-declare const validated: unique symbol;
-/** A complete token set. Frozen at runtime; see M15. */
-export type Theme = {
-  readonly [validated]: true;
-  readonly tokens: Readonly<Required<ThemeTokens>>;
-};
-
-// ── HTML renderer ────────────────────────────────────────────────────────
-
-export type MastheadInput = MastheadContent & {
-  readonly theme?: Theme;          // default: defaultTheme
-  readonly extraCss?: string;      // appended verbatim, never inspected
-  readonly slots?: {
-    readonly asideHtml?: string;   // inserted verbatim after the ecosystem row
-    readonly navHtml?: string;     // inserted verbatim in place of the local nav row
-  };
-};
-
-export type RenderedMasthead = { readonly html: string; readonly css: string };
-
-// ── Errors ───────────────────────────────────────────────────────────────
-
-export type MastheadErrorCode =
-  | "token-invalid"        // a token value fails Token validation
-  | "href-scheme"          // an href outside M3's admitted forms (name kept from D2-era API)
-  | "current-not-unique"   // more than one link in one row marked current
-  | "nav-conflict"         // both localNav and a nav slot supplied
-  | "text-empty";          // blank brand text, link label or nav label (P2)
-
-export type MastheadError = {
-  readonly code: MastheadErrorCode;
-  readonly path: string;   // e.g. "theme.colorLink", "ecosystem[2].href", "brand.text"
-  readonly message: string;
-};
-
-export type Result<T> =
-  | { readonly ok: true; readonly value: T }
-  | { readonly ok: false; readonly errors: readonly MastheadError[] };
-```
+**Core types** (content, style, HTML renderer, errors) are declared in [`src/types.ts`](../src/types.ts).
+The token names are the keys of `ThemeTokens` there; `defaultTheme` and its values are in
+[`src/theme.ts`](../src/theme.ts). Slice S4 chose neutral default values (white background, `#111113`
+text, a blue link) because the contract names none; they are a theme, not a guarantee beyond `M13`.
 
 ```ts
 // ── React wrapper (…/react) ──────────────────────────────────────────────
@@ -165,19 +88,11 @@ export declare const lightTheme: Theme;
 
 ## Public signatures
 
-```ts
-export declare const classPrefix: "mh-";
-export declare const pageHeadingClass: "mh-page-heading";
-export declare const defaultTheme: Theme;
-
-export function defineTheme(tokens: ThemeTokens): Result<Theme>;
-export function validateMasthead(content: MastheadContent, navSlotPresent: boolean): readonly MastheadError[];
-export function renderMasthead(input: MastheadInput): Result<RenderedMasthead>;
-export function mastheadCss(theme?: Theme): string;
-
-// …/react
-export function Masthead(props: MastheadProps): React.ReactNode;
-```
+**Core signatures** are declared in [`src/index.ts`](../src/index.ts): `classPrefix` and `pageHeadingClass`
+([`src/classes.ts`](../src/classes.ts)), `defaultTheme` and `defineTheme` ([`src/theme.ts`](../src/theme.ts)),
+`validateMasthead` ([`src/validate.ts`](../src/validate.ts)), `renderMasthead` ([`src/render.ts`](../src/render.ts)),
+`mastheadCss` ([`src/css.ts`](../src/css.ts)). The React wrapper and the preset below stay scaffolds until
+their slices.
 
 **`defineTheme`** reads each supplied token once, validates it (*Token validation*), and on success
 returns a new theme whose `tokens` object is a fresh copy of the default values merged with the

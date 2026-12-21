@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,6 +8,12 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
 const NAME = "subzerodev-platform-ui-masthead";
+
+// On Windows npm is `npm.cmd`, which Node only spawns through a shell.
+const win = process.platform === "win32";
+const npm = (args: string[], options: { cwd: string; encoding?: "utf8"; stdio?: "pipe" }) =>
+  execFileSync(win ? "npm.cmd" : "npm", args, { ...options, shell: win }).toString();
+const posix = (p: string) => p.split(path.sep).join("/");
 
 describe("S1.1 export surface", () => {
   it("declares exactly the three entry points and two css assets", () => {
@@ -38,12 +44,12 @@ describe("packed tarball", () => {
 
   beforeAll(() => {
     work = mkdtempSync(path.join(tmpdir(), "mh-pack-"));
-    const out = execFileSync("npm", ["pack", "--json", "--pack-destination", work], { cwd: root, encoding: "utf8" });
+    const out = npm(["pack", "--json", "--pack-destination", work], { cwd: root, encoding: "utf8" });
     const tarball = path.join(work, JSON.parse(out)[0].filename as string);
     project = path.join(work, "consumer");
-    execFileSync("mkdir", [project]);
+    mkdirSync(project);
     writeFileSync(path.join(project, "package.json"), JSON.stringify({ name: "consumer", private: true, type: "module" }));
-    execFileSync("npm", ["install", "--no-audit", "--no-fund", tarball], { cwd: project, stdio: "pipe" });
+    npm(["install", "--no-audit", "--no-fund", tarball], { cwd: project, stdio: "pipe" });
   }, 120_000);
 
   afterAll(() => rmSync(work, { recursive: true, force: true }));
@@ -95,7 +101,7 @@ describe("S1.4 import graph", () => {
       seen.add(file);
       for (const m of readFileSync(file, "utf8").matchAll(IMPORT_RE)) {
         const spec = m[1]!;
-        if (isReact(spec)) bad.push({ file: path.relative(dist, file), spec });
+        if (isReact(spec)) bad.push({ file: posix(path.relative(dist, file)), spec });
         else if (spec.startsWith(".")) walk(path.resolve(path.dirname(file), spec));
       }
     };
@@ -104,7 +110,7 @@ describe("S1.4 import graph", () => {
   }
 
   it("builds the entry files", () => {
-    expect(files(dist).map((f) => path.relative(dist, f)).sort()).toEqual(
+    expect(files(dist).map((f) => posix(path.relative(dist, f))).sort()).toEqual(
       expect.arrayContaining(["index.js", "presets/subzerodev.js", "react/index.js"]),
     );
   });

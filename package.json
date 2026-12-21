@@ -8,12 +8,27 @@
     "type": "git",
     "url": "git+https://github.com/The-Running-Dev/SubZeroDev.Platform.UI.Masthead.git"
   },
-  "engines": { "node": ">=22" },
-  "files": ["dist", "LICENSE", "README.md"],
-  "sideEffects": ["./dist/masthead.css", "./dist/presets/subzerodev.css"],
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "./dist/masthead.css",
+    "./dist/presets/subzerodev.css"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./react": { "types": "./dist/react/index.d.ts", "default": "./dist/react/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
     "./presets/subzerodev": {
       "types": "./dist/presets/subzerodev.d.ts",
       "default": "./dist/presets/subzerodev.js"
@@ -21,14 +36,17 @@
     "./masthead.css": "./dist/masthead.css",
     "./presets/subzerodev.css": "./dist/presets/subzerodev.css"
   },
-  "dependencies": {},
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "peerDependenciesMeta": {
-    "react": { "optional": true },
-    "react-dom": { "optional": true }
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -37,7 +55,10 @@
     "ci": "npm run typecheck && npm test"
   },
   "devDependencies": {
+    "@types/css-tree": "^3.2.0",
     "@types/node": "^22.0.0",
+    "css-tree": "^3.2.1",
+    "parse5": "^8.1.1",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   }

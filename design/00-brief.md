@@ -8,8 +8,10 @@
 > repository. **The wording throughout is a model's; the decisions are mine.** Rewrite the prose in my
 > own voice before treating this as authored. This notice comes out when I have.
 
-> **Location.** This repository does not exist yet. Until it does, this file lives in the project's
-> shared files; it moves to `design/00-brief.md` in the repository when the repository is created.
+> **Amended 2026-12-21** after the red-team review of PR #1 at `1dffe38`: the style clause separates
+> declaration containment from no-fetch, the accessibility clause states what it requires of typed
+> text, and the Portfolio's masthead is read rather than assumed. Two of those changes rest on
+> proposals awaiting my decision (`P1`, `P2` in the contract) and say so.
 
 ## Problem
 
@@ -78,10 +80,11 @@ The binding list. Out of scope for every agent, permanently, until this file cha
   aside slot and a local-navigation slot accept raw HTML in the HTML renderer and React nodes in the
   React wrapper.
 - **Style is injectable.** Theme tokens are typed inputs emitted as CSS custom properties with
-  defaults, and checked against a blocklist (`url(`, `@import`, `;`, `{`, `}`, `</style`) so a token
-value cannot break out of its declaration. The blocklist does not stop every way a value can load
-something; a consumer that supplies its own token values gates them, as it gates extra CSS. A raw
-  extra-CSS string is appended verbatim. A consumer can also set the same custom properties in its own
+  defaults, checked against a blocklist (`url(`, `@import`, `;`, `{`, `}`, `</style`) and, if the
+  proposed containment check (`P1`) is adopted, a syntax check that keeps each value inside its own
+  declaration. Neither stops every way a consumer-supplied value can load something: the package's own
+  themes are guaranteed not to fetch, and a consumer that supplies its own token values gates them for
+  that, as it gates extra CSS. A raw extra-CSS string is appended verbatim. A consumer can also set the same custom properties in its own
   stylesheet and the masthead follows them.
 - **Pure, total and deterministic.** The same input yields the same bytes, every input the types admit
   yields output or a documented validation error, and nothing is read from outside the arguments.
@@ -93,7 +96,10 @@ something; a consumer that supplies its own token values gates them, as it gates
   `prefers-reduced-motion: no-preference`. Asserted by the package's own tests over its own output,
   with slots and extra CSS empty.
 - **Accessible by construction.** Both link rows are `nav` elements with labels, a link marked current
-  carries `aria-current="page"`, focus is visible, and the source order is the visual order.
+  carries `aria-current="page"`, focus is visible, and the source order is the visual order. Every link
+  has a non-blank name and every `nav` a non-blank label: under the proposed `P2` the package rejects
+  blank brand text, link labels and nav labels; without it, this clause holds only when the consumer
+  supplies non-blank text.
 - **The React wrapper is a separate export path**, so a consumer that imports only the HTML renderer
   gets no React in its build.
 - **The SubZeroDev preset is a separate export path in the same package**, carrying the shared
@@ -102,8 +108,9 @@ something; a consumer that supplies its own token values gates them, as it gates
   guarantee in the contract is a major version.
 - **Each of the three sites can render its current masthead with it**: SubZeroDev.com through the HTML
   renderer with no slots, the Journal through the React wrapper with its reading controls and
-  Docusaurus navigation in the slots, and the Portfolio the same way. Asserted by a fixture per site
-  in the package's tests. Adoption in each site is that site's own work.
+  Docusaurus navigation in the slots, and the Portfolio through the React wrapper with its
+  Docusaurus navigation in the nav slot and no aside, its sibling-site links moved out of that
+  navigation into the shared row. Asserted by a fixture per site in the package's tests. Adoption in each site is that site's own work.
 
 ## Environment
 
@@ -132,5 +139,5 @@ site.
 - The Journal's masthead: `docs/src/theme/Navbar/index.tsx`, `docs/src/css/custom.css` and the
   `ecosystemLinks` constant in `docs/docusaurus.config.ts`. It is the closest existing implementation
   of the target, and its palette is the same as SubZeroDev.com's in dark mode.
-- Not read: the Portfolio site's masthead, whose repository this work could not reach. Its fixture is
-  written from the Journal's shape until it is read.
+- The Portfolio's masthead: `src/theme/Navbar/index.tsx`, `src/theme/Navbar/MobileSidebar/` and the
+  navbar items in `docusaurus.config.ts`, in `AbsoluteZeroDev/SubZeroDev.Portfolio` at `9e2df72`.

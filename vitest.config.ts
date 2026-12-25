@@ -20,6 +20,8 @@ export default defineConfig({
   // test/browser needs Chromium (and builds a Docusaurus site); `npm run test:browser` sets MH_BROWSER.
   test: {
     include: ["test/**/*.test.{ts,tsx}"],
+    // A browser test drives several whole pages; on a CI runner that can pass the 5 s default.
+    testTimeout: process.env["MH_BROWSER"] ? 30_000 : 5_000,
     exclude: process.env["MH_BROWSER"] ? [] : ["test/browser/**", "node_modules/**"],
   },
 });

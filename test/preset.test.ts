@@ -33,6 +33,10 @@ describe("S6.2 label and themes", () => {
     expect(defineTheme({ ...theme.tokens }).ok).toBe(true);
     expect(renderMasthead({ ...base, theme }).ok).toBe(true);
   });
+  it("both themes draw the divider from their own text and background", () => {
+    const rule = "color-mix(in srgb, var(--mh-color-text) 75%, var(--mh-color-background))";
+    expect([darkTheme.tokens.colorRule, lightTheme.tokens.colorRule]).toEqual([rule, rule]);
+  });
   it("the themes carry the transcribed colours", () => {
     expect(darkTheme.tokens).toMatchObject({ colorBackground: "#111113", colorText: "#F3F1EC", colorLink: "#6FD3FF" });
     expect(lightTheme.tokens).toMatchObject({ colorBackground: "#FFFFFF", colorText: "#20242A", colorLink: "#006A96" });

@@ -46,10 +46,9 @@ Both are development dependencies. Neither is imported by `src/`.
   still requires `react` by its real name and so loads the root copy, mixing two Reacts in one run);
   a Vitest workspace with one project per version (the same resolution problem); one CI job per version
   (the shared workflow is not ours to fork).
-- **`jsdom`** for the hydration test (S5.4). Deviation from S5.4's "in a browser": it is a DOM, not a
-  browser engine, but it runs real `hydrateRoot`, real event dispatch and React's own hydration warnings,
-  and needs no browser download in CI. Rejected for now: Playwright (adds a browser install to the shared
-  CI workflow). S6.4 needs a real browser and will bring Playwright; S5.4 can move onto it then.
+- **`jsdom`** for the hydration test (S5.4). *Superseded: the test now runs in Chromium, see
+  `test/browser/hydration.test.ts`.* `jsdom` stays for the
+  other DOM tests.
 
 ## S6.4 (precedence in a Docusaurus build)
 
@@ -86,3 +85,10 @@ Both are development dependencies. Neither is imported by `src/`.
   audit relies on).
 - **Neither is bundled and `dependencies` stays empty.** Bundling `axe-core` (about 600 kB) and a browser
   driver into a package every site installs, to serve the sites that run an audit, contradicts S1.2.
+
+## S5.4 in a real browser
+
+- **`esbuild` (exact `0.28.2`) as a development dependency** bundles the client script that hydrates the
+  server render in Chromium, against whichever React pair `REACT_MATRIX` names. It was already installed
+  as a dependency of Vite. Rejected: Vite's library build (more configuration for one throwaway bundle);
+  React's UMD builds (React 19 ships none).

@@ -44,8 +44,10 @@ the alternatives rejected, in the slice that introduces them. None of them is a 
   snapshot taken before `P1` lands and unchanged after.
 - S2.5 **Containment property (`M6a`).** For each accepted value in S2.3 and each rejected value in
   S2.2, a test serializes a stylesheet containing that token between two sentinel
-  declarations and a sentinel rule, parses it with a CSS parser in the test, and finds both sentinels
-  intact exactly when the value was accepted.
+  declarations and a sentinel rule and parses it with a CSS parser in the test. Every accepted value
+  leaves both sentinels intact. Every rejected value without a control character damages them, except
+  blank values and `rgb(1 2 3))`, `a]`, `red */`, `/* x */ red` and `"a/*b"`, which are rejected
+  although a parser keeps them contained.
 - S2.6 **Hrefs admitted (`M3`).** Each passes for `brand.href`, `localNav[0].href` and
   `ecosystem[0].href`: `https://a.example/`, `HTTPS://a.example/x?y#z`, `http://a.example`,
   `mailto:a@example.com`, `MAILTO:a@example.com`, `/`, `/x/y`, `./`, `./x`, `../x`, `.`, `..`, `?q=1`,

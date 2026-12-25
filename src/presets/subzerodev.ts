@@ -6,6 +6,7 @@ import type { MastheadLink, Theme } from "../types.js";
  * (dark, which the Journal's dark palette equals) and the Journal's `html[data-theme='light']` rules in
  * `docs/src/css/custom.css`; fonts, sizes and spacing from the Journal's masthead rules in the same file.
  * This is their one home in this package.
+ * The divider colour is the one the three sites used in their own stylesheets.
  */
 
 const deepFreeze = <T extends readonly unknown[]>(items: T): T => {
@@ -33,11 +34,14 @@ const shared = {
   spaceGap: "0.8rem",
 } as const;
 
+// The divider all three sites show: the text colour at 75% over the background. It follows whichever
+// theme's text and background are in force.
+const rule = "color-mix(in srgb, var(--mh-color-text) 75%, var(--mh-color-background))";
+
 function theme(colors: {
   background: string;
   text: string;
   muted: string;
-  rule: string;
   link: string;
 }): Theme {
   const result = defineTheme({
@@ -45,7 +49,7 @@ function theme(colors: {
     colorBackground: colors.background,
     colorText: colors.text,
     colorTextMuted: colors.muted,
-    colorRule: colors.rule,
+    colorRule: rule,
     colorLink: colors.link,
     colorFocus: colors.link,
   });
@@ -57,7 +61,6 @@ export const darkTheme: Theme = theme({
   background: "#111113",
   text: "#F3F1EC",
   muted: "#9A989F",
-  rule: "#2B2B31",
   link: "#6FD3FF",
 });
 
@@ -65,6 +68,5 @@ export const lightTheme: Theme = theme({
   background: "#FFFFFF",
   text: "#20242A",
   muted: "#535B66",
-  rule: "#D5DAE0",
   link: "#006A96",
 });

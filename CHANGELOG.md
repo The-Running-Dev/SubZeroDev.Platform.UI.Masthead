@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.0.5] - 2026-12-25
+
+The SubZeroDev preset's divider (`colorRule` in `darkTheme` and `lightTheme`) is now the text colour at 75% over the background, which is what all three sites set by hand. A site can drop its own `.mh-rule` colour override. The default theme and the markup are unchanged.
+
 ## [0.0.4] - 2026-12-21
 
 New export path `subzerodev-platform-ui-masthead/audit`: `auditMasthead(page, options?)` audits a built page in Playwright and returns every failure (contrast through axe-core's `color-contrast` once per theme, reduced motion, keyboard order and focus outlines at 360 and 1280 px, and headings). It never throws on a failed check. `axe-core` and `playwright` are optional peer dependencies, loaded only by this export; the core, the preset and the React wrapper do not import them. Contract `M18`, slice `S8`; limits are in the README. Nothing else changes. The brand stays a link, so a page supplies its own `h1`.

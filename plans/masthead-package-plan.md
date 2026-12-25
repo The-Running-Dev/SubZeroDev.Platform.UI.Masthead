@@ -2,8 +2,8 @@
 
 Status: approved by Ben 2026-12-20. Brief and contract written (PR #1); red-team amendments, slices
 and two proposals (`P1`, `P2` in `design/20-contract.md`), both adopted by Ben 2026-12-21. The .com amendment
-landed in SubZeroDev.com PR #150 (merge `bffcd53`). Repository created; no package code written,
-nothing published.
+landed in SubZeroDev.com PR #150 (merge `bffcd53`). The package is built (slices S1 to S8) and
+published to npm; `CHANGELOG.md` records the releases. The text below is the plan as approved.
 Basis: SubZeroDev.com `design/` at 489e9a6 (PRs 148 and 149 merged), the Journal's swizzled
 navbar (`docs/src/theme/Navbar/`, `docs/src/css/custom.css`, `docusaurus.config.ts`), and
 `portfolio-split-and-unified-masthead.md`. Portfolio's navbar was not re-read for this plan; it was
